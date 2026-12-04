@@ -1,0 +1,23 @@
+# Poly — Complete Technical Reference & AI Agent Guide
+
+Canonical URL: https://poly.ritualdev.in/
+GitHub: https://github.com/RitualDev-Lab/poly
+npm: `@ritualdev-lab/poly` (`0.6.2`)
+PyPI: `poly-build`
+License: MIT
+
+## Capabilities
+- **PURL-Based Multi-Ecosystem Routing**: Supports `npm:zod`, `pypi:fastapi`, `cargo:tokio`, `go:github.com/gin-gonic/gin`, and standard `pkg:` URLs.
+- **Native Engine Delegation**: Delegates to `pnpm`, `bun`, `npm`, `uv`, `pip`, `cargo`, and `go` with zero custom solver lockfile corruption.
+- **Deterministic `poly.lock`**: Tracks cross-ecosystem state with drift detection.
+- **OSV Security Auditing & SARIF Export**: Queries OSV in real-time and patches vulnerable versions (`poly audit --fix`).
+- **Token-Efficient Agent Mode (`--agent`)**: Compact JSON output for Cursor, Claude Code, and Windsurf plus native MCP stdio server (`npx -y @ritualdev-lab/poly mcp`).
+
+## Comparison vs Monorepo Tools
+- **Ecosystems**: Poly covers Node.js, Python, Rust, and Go; Turborepo and Nx focus primarily on JavaScript/TypeScript.
+- **Dependency Resolution**: Poly delegates to native `uv`, `pnpm`, `cargo`, and `go` lockfiles cleanly.
+
+## FAQ
+- **Is Poly open source?** Yes, MIT-licensed and free forever for local & CI use.
+- **What is the Remote CI Cache?** Distributed artifact/dependency cache sharing restores across CI runners.
+- **Can Enterprise deploy air-gapped?** Yes, via Docker/Helm inside AWS VPC, GCP, Azure, or private Kubernetes clusters.

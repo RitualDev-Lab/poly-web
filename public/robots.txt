@@ -1,4 +1,26 @@
 User-agent: *
 Allow: /
 
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://poly.ritualdev.in/sitemap.xml
+# LLMs-Txt: https://poly.ritualdev.in/llms.txt
+# LLMs-Full-Txt: https://poly.ritualdev.in/llms-full.txt
+# LLMs-Small-Txt: https://poly.ritualdev.in/llms-small.txt
+# Well-Known-LLMs: https://poly.ritualdev.in/.well-known/llms.txt

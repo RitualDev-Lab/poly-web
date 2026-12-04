@@ -1,0 +1,11 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Poly",
+  "name_for_model": "poly_orchestrator",
+  "description_for_human": "Universal polyglot CLI and MCP dependency orchestrator for Node.js, Python, Rust, and Go.",
+  "description_for_model": "Use Poly CLI or MCP tools to manage npm, PyPI/uv, Cargo, and Go dependencies, check outdated packages, generate composite poly.lock files, and remediate OSV CVEs.",
+  "auth": { "type": "none" },
+  "logo_url": "https://poly.ritualdev.in/favicon.svg",
+  "contact_email": "developer@ritualdev.in",
+  "legal_info_url": "https://ritualdev.in/terms/"
+}

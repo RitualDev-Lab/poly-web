@@ -1,0 +1,28 @@
+# Poly
+> The Universal Polyglot CLI & Model Context Protocol (MCP) Dependency Orchestrator
+
+Canonical Website: https://poly.ritualdev.in/
+Repository: https://github.com/RitualDev-Lab/poly
+npm Package: @ritualdev-lab/poly (v0.6.2)
+PyPI Package: poly-build
+License: MIT
+
+## Overview
+Poly provides one unified CLI and MCP interface across Node.js (`pnpm`/`bun`/`npm`), Python (`uv`/`pip`), Rust (`cargo`), and Go (`go`), delegating resolution to native package managers while maintaining deterministic composite `poly.lock` lockfiles and real-time OSV CVE vulnerability remediation.
+
+## Quick Start
+```bash
+npm install -g @ritualdev-lab/poly
+poly add npm:zod
+poly add pypi:fastapi
+poly add cargo:tokio
+poly outdated
+poly audit --fix
+poly mcp
+```
+
+## Machine Discovery
+- Full Reference: https://poly.ritualdev.in/llms-full.txt
+- Compact Index: https://poly.ritualdev.in/llms-small.txt
+- RFC Endpoint: https://poly.ritualdev.in/.well-known/llms.txt
+- Sitemap: https://poly.ritualdev.in/sitemap.xml

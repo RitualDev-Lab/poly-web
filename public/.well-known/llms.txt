@@ -1,0 +1,6 @@
+# Poly
+> Universal Polyglot CLI & MCP Orchestrator
+Canonical: https://poly.ritualdev.in/
+Full: https://poly.ritualdev.in/llms-full.txt
+Compact: https://poly.ritualdev.in/llms-small.txt
+Repository: https://github.com/RitualDev-Lab/poly

@@ -1,0 +1,5 @@
+# Poly (Compact)
+> Universal Polyglot CLI & MCP Orchestrator for Node.js, Python, Rust & Go.
+URL: https://poly.ritualdev.in/ | npm: npx @ritualdev-lab/poly | Repo: https://github.com/RitualDev-Lab/poly
+Commands: poly add npm:zod | poly add pypi:fastapi | poly add cargo:tokio | poly outdated | poly audit --fix | poly mcp
+Full Reference: https://poly.ritualdev.in/llms-full.txt
