@@ -1,23 +1,54 @@
-# Poly — Complete Technical Reference & AI Agent Guide
+# Poly — Complete Technical Reference & AI Agent Guide (v0.7.0)
 
 Canonical URL: https://poly.ritualdev.in/
+AI Plugin Manifest: https://poly.ritualdev.in/.well-known/ai-plugin.json
 GitHub: https://github.com/RitualDev-Lab/poly
-npm: `@ritualdev-lab/poly` (`0.6.2`)
-PyPI: `poly-build`
+npm: `@ritualdev-lab/poly` (`0.7.0`)
+PyPI: `poly-build` (`0.7.0`)
+MCP Server Name: `io.github.RitualDev-Lab/poly`
 License: MIT
 
-## Capabilities
-- **PURL-Based Multi-Ecosystem Routing**: Supports `npm:zod`, `pypi:fastapi`, `cargo:tokio`, `go:github.com/gin-gonic/gin`, and standard `pkg:` URLs.
-- **Native Engine Delegation**: Delegates to `pnpm`, `bun`, `npm`, `uv`, `pip`, `cargo`, and `go` with zero custom solver lockfile corruption.
-- **Deterministic `poly.lock`**: Tracks cross-ecosystem state with drift detection.
-- **OSV Security Auditing & SARIF Export**: Queries OSV in real-time and patches vulnerable versions (`poly audit --fix`).
-- **Token-Efficient Agent Mode (`--agent`)**: Compact JSON output for Cursor, Claude Code, and Windsurf plus native MCP stdio server (`npx -y @ritualdev-lab/poly mcp`).
+## Complete 60-Ecosystem Matrix (Phases 1–10 + Custom Plugins)
 
-## Comparison vs Monorepo Tools
-- **Ecosystems**: Poly covers Node.js, Python, Rust, and Go; Turborepo and Nx focus primarily on JavaScript/TypeScript.
-- **Dependency Resolution**: Poly delegates to native `uv`, `pnpm`, `cargo`, and `go` lockfiles cleanly.
+### Core & Scripting
+- `npm` (`pnpm`/`bun`/`yarn`/`npm`, `package.json`), `jsr` (`deno.json`), `expo` (`app.json`, `app.config.*`, SDK <-> React Native compatibility checker)
+- `pypi` (`uv`/`pip`, `pyproject.toml`, `requirements.txt`), `conda` (`mamba`/`conda`, `environment.yml`), `cran` (`DESCRIPTION`, `renv.lock`), `bioconductor` (`bioc:`, `BiocManager::install`), `julia` (`Project.toml`)
+- `composer` (`composer.json`), `gem` (`Gemfile`), `pub` (`pubspec.yaml`), `cpan` (`cpanfile`, `Makefile.PL`), `luarocks` (`*.rockspec`)
 
-## FAQ
-- **Is Poly open source?** Yes, MIT-licensed and free forever for local & CI use.
-- **What is the Remote CI Cache?** Distributed artifact/dependency cache sharing restores across CI runners.
-- **Can Enterprise deploy air-gapped?** Yes, via Docker/Helm inside AWS VPC, GCP, Azure, or private Kubernetes clusters.
+### Systems, Compiled & Functional
+- `cargo` (`Cargo.toml`), `go` (`go.mod`), `nuget` (`*.csproj`, `Directory.Packages.props`), `conan` (`conanfile.*`), `vcpkg` (`vcpkg.json`), `meson` (`meson.build`, `*.wrap`), `swift` (`Package.swift`)
+- `zig` (`build.zig.zon` balanced-brace ZON AST mutator + `.fingerprint` hash tracking + `zig fetch --save`)
+- `nimble` (`*.nimble`), `opam` (`*.opam`, `dune-project`), `dub` (`dub.json`, `dub.sdl`), `shards` (`shard.yml`), `haxelib` (`haxelib.json`), `fpm` (`fpm.toml`)
+- `hackage` (`*.cabal`, `package.yaml`), `stackage` (`stack.yaml` LTS/Nightly snapshots), `elm` (`elm.json` exact version maps), `pursuit` (`spago.yaml`, Pursuit API)
+
+### JVM, Mobile & Game Engines
+- `maven` (`pom.xml`, `ivy.xml`), `gradle` (`build.gradle(.kts)`, `libs.versions.toml`), `sbt` (`build.sbt`) — includes automatic **Google Android Maven** (`dl.google.com/dl/android/maven2` / `google()`) and **JitPack** (`jitpack.io`) repository injection & metadata lookup
+- `clojars` (`deps.edn`, `project.clj`, `clojars.org`), `hex` (`mix.exs`), `rebar3` (`rebar.config`)
+- `cocoapods` (`Podfile`, `*.podspec`), `carthage` (`Cartfile`)
+- `openupm` (Unity `Packages/manifest.json` + auto `scopedRegistries` `package.openupm.com`), `godot` (`project.godot` + `addons/*/plugin.cfg` + Godot Asset Library API)
+
+### Editor Marketplaces & AI / MCP
+- `vscode` (`.vscode/extensions.json` + VS Code Marketplace Gallery API)
+- `openvsx` (`.vscode/extensions.json` + Open VSX Registry API)
+- `mcp` (`server.json`, `.mcp.json`, `mcp_config.json` + Official MCP Registry `registry.modelcontextprotocol.io` / MCPShelf)
+
+### Containers, Cloud / IaC & Reproducible Builds
+- `docker` (`oci:`, `Dockerfile`, `compose.yaml`, OCI v2 manifest `HEAD` digest & Bearer challenge + Docker Hub / GHCR tags)
+- `terraform` (`tf:`, `opentofu:`, `tofu:`, `.tf` HCL `required_providers` / `module` mutator, `.terraform.lock.hcl` parser, `registry.opentofu.org` / `registry.terraform.io`)
+- `helm` (`Chart.yaml`, `Chart.lock`, Artifact Hub REST API)
+- `ansible` (`requirements.yml`, `galaxy.yml`, `galaxy.ansible.com` v3 collections)
+- `bcr` (`MODULE.bazel` Starlark `bazel_dep` mutator, `MODULE.bazel.lock`, `bcr.bazel.build`)
+- `nix` (`flake.nix`, `flake.lock` JSON graph parser, `shell.nix`)
+- `guix` (`manifest.scm`, `channels.scm`, `guix pull` / `guix shell`)
+
+### OS & System Package Managers
+- macOS / Cross-platform: `homebrew` (`Brewfile`, `formulae.brew.sh` formulae & casks), `macports` (`Portfile`, `ports.macports.org`)
+- Windows: `scoop` (`scoopfile.json`), `winget` (`packages.winget`, `winget-pkgs`), `chocolatey` (`packages.config`, `community.chocolatey.org`)
+- Linux: `apt` (`Aptfile`, OSV `Debian`), `dnf` (`rpms.in.yaml`, `dnf`/`yum`, OSV `Red Hat`), `pacman` (`PKGBUILD`, `aur.archlinux.org/rpc/v5`, `pacman`/`yay`/`paru`, OSV `Arch Linux`), `apk` (`APKBUILD`, OSV `Alpine`)
+
+## Capabilities & FAQ
+- **Lazy-Loaded Engine Architecture**: All 60 engine implementations load lazily on demand with zero runtime dependencies.
+- **Deterministic `poly.lock`**: SHA-256 composite integrity tracking across manifests & native lockfiles.
+- **OSV Security Auditing & SARIF Export**: Real-time vulnerability queries across language & Linux distro (Debian/Alpine/RPM/Arch) OSV ecosystems (`poly audit --fix`).
+- **Token-Efficient Agent Mode (`--agent`) & MCP Server**: Compact JSON output plus 14 `poly-mcp` tools (`npx -y @ritualdev-lab/poly mcp`).
+- **Enterprise Air-Gapped & Remote CI Caching**: Self-hosted or cloud S3/R2/GCS artifact caching (`poly cache save|restore|status`) and private registry mirror routing (`poly.toml`).

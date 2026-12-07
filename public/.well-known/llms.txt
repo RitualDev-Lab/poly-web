@@ -1,6 +1,7 @@
 # Poly
-> Universal Polyglot CLI & MCP Orchestrator
+> Universal Polyglot CLI & MCP Orchestrator — 60 Ecosystems (v0.7.0)
 Canonical: https://poly.ritualdev.in/
 Full: https://poly.ritualdev.in/llms-full.txt
 Compact: https://poly.ritualdev.in/llms-small.txt
+AI Plugin: https://poly.ritualdev.in/.well-known/ai-plugin.json
 Repository: https://github.com/RitualDev-Lab/poly

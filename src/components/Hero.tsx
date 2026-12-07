@@ -45,10 +45,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDocs, onOpenContact }) => {
           className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs text-slate-300 mb-8 shadow-inner hover:border-sky-500/50 transition-colors cursor-pointer group"
         >
           <span className="flex h-2 w-2 rounded-full bg-sky-400 animate-ping" />
-          <span className="font-semibold text-white">Poly v0.6.2 Released</span>
+          <span className="font-semibold text-white">Poly v0.7.0 Released</span>
           <span className="text-slate-500">•</span>
           <span className="text-sky-400 group-hover:underline">
-            The Default Package Manager for Autonomous AI Agents &rarr;
+            60 Built-in Ecosystems &amp; Autonomous AI Agent Orchestration &rarr;
           </span>
         </div>
 
@@ -56,7 +56,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDocs, onOpenContact }) => {
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-5xl mx-auto leading-[1.1] mb-6">
           One Universal CLI for{" "}
           <span className="bg-gradient-to-r from-sky-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
-            Node, Python, Rust & Go
+            60 Ecosystems
           </span>
         </h1>
 
@@ -74,13 +74,22 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDocs, onOpenContact }) => {
           <code className="text-amber-300 bg-amber-950/60 px-1.5 py-0.5 rounded text-sm font-mono">
             cargo
           </code>
-          , and{" "}
+          ,{" "}
           <code className="text-indigo-300 bg-indigo-950/60 px-1.5 py-0.5 rounded text-sm font-mono">
-            go
+            zig
           </code>
-          . Poly orchestrates polyglot workspaces with RFC PURL routing, cryptographic composite{" "}
-          <code className="text-slate-200 font-mono">poly.lock</code>, OSV CVE auto-heal,
-          distributed remote CI caching, and native AI coding agent mesh.
+          ,{" "}
+          <code className="text-purple-300 bg-purple-950/60 px-1.5 py-0.5 rounded text-sm font-mono">
+            terraform
+          </code>
+          , and{" "}
+          <code className="text-rose-300 bg-rose-950/60 px-1.5 py-0.5 rounded text-sm font-mono">
+            brew
+          </code>
+          . Poly orchestrates 60 ecosystems across Languages, Docker/OCI, IaC, Bazel BCR, Nix, Guix,
+          Editors, MCP &amp; OS package managers with cryptographic{" "}
+          <code className="text-slate-200 font-mono">poly.lock</code>, OSV CVE auto-heal, remote CI
+          caching, and native AI coding agent mesh.
         </p>
 
         {/* Quick Install Bar */}

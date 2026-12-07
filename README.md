@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Powered by Poly](https://img.shields.io/badge/Orchestrated%20by-Poly-38bdf8.svg)](https://github.com/RitualDev-Lab/poly)
 
-The official flagship enterprise web platform, interactive terminal simulator, ROI calculator, and documentation portal for **[Poly](https://github.com/RitualDev-Lab/poly)** — The Universal Polyglot CLI Package & Dependency Orchestrator for Node.js, Python, Rust, and Go.
+The official flagship enterprise web platform, interactive terminal simulator, ROI calculator, and documentation portal for **[Poly](https://github.com/RitualDev-Lab/poly)** (`v0.7.0`) — The Universal Polyglot CLI Package & Dependency Orchestrator across **60 built-in ecosystems** (Languages, Containers, Cloud/IaC, Reproducible Builds, Editors, MCP, Game Engines & OS Package Managers).
 
 Live portal: **[https://poly.ritualdev.in](https://poly.ritualdev.in)**
 

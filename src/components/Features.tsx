@@ -15,10 +15,10 @@ export const Features: React.FC = () => {
   const featureList = [
     {
       icon: <Zap className="w-6 h-6 text-sky-400" />,
-      title: "Zero-Latency PURL Routing",
-      desc: "Install across four ecosystems in a single command. Poly resolves shorthand prefixes (npm:, pypi:, cargo:, go:) into native execution commands with under 28ms overhead.",
+      title: "60 Built-in Ecosystems & PURL Routing",
+      desc: "Install across 60 ecosystems (npm, PyPI, Cargo, Go, Zig, JVM/Google Maven/JitPack, Docker/OCI, Terraform, Bazel BCR, Nix, Homebrew, APT & more) via lazy-loaded adapters.",
       tag: "Engine Layer",
-      highlights: ["Sub-28ms dispatch", "RFC Package URLs", "Auto-engine detection"],
+      highlights: ["60 lazy-loaded engines", "RFC Package URLs", "AST & manifest mutators"],
     },
     {
       icon: <Lock className="w-6 h-6 text-indigo-400" />,
@@ -44,7 +44,7 @@ export const Features: React.FC = () => {
     {
       icon: <Stethoscope className="w-6 h-6 text-amber-400" />,
       title: "System Health Suite (poly doctor)",
-      desc: "Deep diagnostic scanner testing Node, Python, Astral uv, Rust, Go, C/C++ compilers, workspace lockfile drift, and real-time enterprise registry network latencies.",
+      desc: "Deep diagnostic scanner testing toolchains across 60 ecosystems (Node, Python/uv, Rust, Go, Zig, compilers, Docker/Terraform/Nix), workspace drift, and registry latencies.",
       tag: "Diagnostics",
       highlights: ["Parallel ping tests", "Toolchain version audits", "Machine-readable JSON"],
     },

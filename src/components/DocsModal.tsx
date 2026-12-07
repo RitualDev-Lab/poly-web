@@ -33,7 +33,7 @@ export const DocsModal: React.FC<DocsModalProps> = ({
             <BookOpen className="w-5 h-5 text-sky-400" />
             <h2 className="text-lg font-bold text-white">Poly Official Documentation</h2>
             <span className="text-xs px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800">
-              v0.6.1
+              v0.7.0
             </span>
           </div>
           <button
@@ -166,8 +166,8 @@ export const DocsModal: React.FC<DocsModalProps> = ({
                       poly add &lt;purl...&gt;
                     </div>
                     <div className="text-slate-400">
-                      Resolves shorthand PURLs (npm:, pypi:, cargo:, go:) and delegates to closest
-                      engine.
+                      Resolves shorthand PURLs across 60 ecosystems (npm:, pypi:, cargo:, go:, zig:,
+                      docker:, terraform:, nix:, homebrew:, etc.) and delegates cleanly.
                     </div>
                   </div>
                   <div className="p-4 rounded-xl bg-[#06090F] border border-slate-800">
@@ -201,8 +201,8 @@ export const DocsModal: React.FC<DocsModalProps> = ({
                       poly doctor [--json]
                     </div>
                     <div className="text-slate-400">
-                      Executes comprehensive diagnostics on Node, Python, Rust, Go, C/C++
-                      toolchains, and registry latencies.
+                      Executes comprehensive diagnostics across 60 supported ecosystems, compilers,
+                      and registry latencies.
                     </div>
                   </div>
                   <div className="p-4 rounded-xl bg-[#06090F] border border-slate-800">
@@ -228,8 +228,9 @@ export const DocsModal: React.FC<DocsModalProps> = ({
                       poly outdated [--json] & poly upgrade
                     </div>
                     <div className="text-slate-400">
-                      Concurrent registry scan across npm, PyPI, crates.io, and Go proxy in
-                      &lt;300ms with colorized semver indicators and batch upgrade.
+                      Concurrent registry scan across 60 ecosystems (npm, PyPI, crates.io, Google
+                      Maven, Clojars, Zigistry, OCI, OpenTofu, Artifact Hub, BCR, Homebrew &amp;
+                      more).
                     </div>
                   </div>
                   <div className="p-4 rounded-xl bg-[#06090F] border border-slate-800">

@@ -95,7 +95,7 @@ export const TerminalDemo: React.FC = () => {
       badge: "Semver Intelligence",
       output: [
         {
-          text: "⚡ [poly] Scanning outdated dependencies across Node, Python, Rust, and Go...",
+          text: "⚡ [poly v0.7.0] Scanning outdated dependencies across configured workspace ecosystems...",
           color: "text-sky-400",
           bold: true,
         },
@@ -379,7 +379,7 @@ export const TerminalDemo: React.FC = () => {
           color: "text-slate-300",
         },
         {
-          text: "  outdated          Inspect pending updates across all 4 ecosystems",
+          text: "  outdated          Inspect pending updates across 60 ecosystems",
           color: "text-slate-300",
         },
         {
@@ -416,7 +416,10 @@ export const TerminalDemo: React.FC = () => {
     } else {
       setCustomOutputs([
         { text: `Executing '${cmd}'...`, color: "text-slate-400" },
-        { text: `⚡ [poly] Dispatched '${cmd}' across 4 ecosystems.`, color: "text-emerald-400" },
+        {
+          text: `⚡ [poly] Dispatched '${cmd}' across 60 built-in ecosystems.`,
+          color: "text-emerald-400",
+        },
         {
           text: "Try clicking one of the scenario tabs above to see full interactive output.",
           color: "text-sky-300",

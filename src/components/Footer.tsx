@@ -19,12 +19,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenContact }) => 
               </span>
               <span className="text-xl font-black text-white tracking-tight">poly</span>
               <span className="text-xs px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800/60 font-mono">
-                v0.6.2
+                v0.7.0
               </span>
             </div>
             <p className="text-slate-400 text-xs sm:text-sm max-w-sm leading-relaxed">
-              The universal polyglot package & dependency orchestrator for Node.js, Python, Rust,
-              and Go. Eliminating friction across high-velocity monorepos worldwide.
+              The universal polyglot package &amp; dependency orchestrator across 60 ecosystems —
+              Languages, Containers, IaC, Reproducible Builds, Editors, Game Engines &amp; OS
+              Package Managers.
             </p>
             <div className="flex items-center space-x-3 pt-2">
               <a

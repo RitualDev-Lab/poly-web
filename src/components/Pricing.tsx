@@ -131,7 +131,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenContact }) => {
               <div className="space-y-3 pt-6 border-t border-slate-800 text-xs sm:text-sm text-slate-300">
                 <div className="flex items-center space-x-2">
                   <Check className="w-4 h-4 text-sky-400 shrink-0" />
-                  <span>Full CLI across Node, Python, Rust & Go</span>
+                  <span>Full CLI across all 60 built-in ecosystems</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Check className="w-4 h-4 text-sky-400 shrink-0" />
