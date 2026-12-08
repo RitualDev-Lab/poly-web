@@ -55,6 +55,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenContact }) => 
               >
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
               </a>
+              <iframe
+                src="https://github.com/sponsors/RitualDev-Lab/button"
+                title="Sponsor RitualDev-Lab"
+                height="32"
+                width="114"
+                style={{ border: 0, borderRadius: "6px" }}
+              />
             </div>
           </div>
 

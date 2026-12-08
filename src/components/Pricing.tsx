@@ -308,6 +308,61 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenContact }) => {
           </div>
         </div>
 
+        {/* GitHub Sponsors Embed */}
+        <div className="max-w-3xl mx-auto mb-20 p-8 rounded-3xl bg-slate-900/80 border border-pink-500/30 text-center space-y-5 shadow-2xl">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-800 pb-4 text-left">
+            <div>
+              <h3 className="text-lg font-bold text-white">Sponsor RitualDev-Lab on GitHub</h3>
+              <p className="text-xs text-slate-400">
+                Support open-source polyglot builds via{" "}
+                <a
+                  href="https://github.com/sponsors/RitualDev-Lab"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-pink-400 hover:underline"
+                >
+                  GitHub Sponsors
+                </a>
+                ,{" "}
+                <a
+                  href="https://checkout.dodopayments.com/buy/pdt_0NpjONGugY5QkrFDUaPva"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sky-400 hover:underline"
+                >
+                  Dodo Payments
+                </a>
+                , or{" "}
+                <a
+                  href="https://ritualdev.in/donate"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-emerald-400 hover:underline"
+                >
+                  ritualdev.in/donate
+                </a>
+                .
+              </p>
+            </div>
+            <iframe
+              src="https://github.com/sponsors/RitualDev-Lab/button"
+              title="Sponsor RitualDev-Lab"
+              height="32"
+              width="114"
+              style={{ border: 0, borderRadius: "6px" }}
+            />
+          </div>
+          <div className="flex justify-center overflow-hidden">
+            <iframe
+              src="https://github.com/sponsors/RitualDev-Lab/card"
+              title="Sponsor RitualDev-Lab"
+              height="225"
+              width="600"
+              style={{ border: 0, maxWidth: "100%" }}
+            />
+          </div>
+        </div>
+
         {/* Self-Hosted Cache Token Generator */}
         <div
           id="cloud"
