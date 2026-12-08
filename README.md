@@ -4,6 +4,27 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Powered by Poly](https://img.shields.io/badge/Orchestrated%20by-Poly-38bdf8.svg)](https://github.com/RitualDev-Lab/poly)
 
+### Zero-Friction 30-Second Quickstart
+
+```bash
+npx -y @ritualdev-lab/poly --help
+```
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Poly Web Portal Demo" width="820" />
+</p>
+
+> 7-second terminal demo (see [`assets/demo.tape`](assets/demo.tape)): Launching the local Poly CLI simulated inside [`https://poly.ritualdev.in`](https://poly.ritualdev.in).
+
+### Platform Highlights vs Static Docs
+
+| Portal Capability | Traditional CLI Docs | `poly.ritualdev.in` (`poly-web`) | Benefit |
+| :--- | :---: | :---: | :---: |
+| **CLI Onboarding** | Static markdown examples | **In-browser interactive CLI simulator** | **Test `poly` before install** |
+| **ROI Estimation** | Guesswork spreadsheets | **Interactive monorepo ROI calculator** | **Quantify CI hours & spend saved** |
+| **Schema Reference** | Scattered prose | **`poly.toml` schema + MCP agent setup** | **Instant copy-paste snippets** |
+
+
 The official flagship enterprise web platform, interactive terminal simulator, ROI calculator, and documentation portal for **[Poly](https://github.com/RitualDev-Lab/poly)** (`v0.7.0`) — The Universal Polyglot CLI Package & Dependency Orchestrator across **60 built-in ecosystems** (Languages, Containers, Cloud/IaC, Reproducible Builds, Editors, MCP, Game Engines & OS Package Managers).
 
 Live portal: **[https://poly.ritualdev.in](https://poly.ritualdev.in)**
