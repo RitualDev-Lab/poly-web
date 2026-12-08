@@ -1,0 +1,22 @@
+{
+  "name": "Poly CLI & MCP v0.7.1 — Universal Package Manager",
+  "short_name": "Poly",
+  "description": "Universal package manager, 55-tool MCP server, and poly-build Python SDK for 60 ecosystems.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#030712",
+  "theme_color": "#030712",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png"
+    }
+  ]
+}

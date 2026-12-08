@@ -1,0 +1,120 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Poly Static Discovery & Ecosystem Metadata API",
+    "version": "0.7.1",
+    "description": "Machine-readable catalog of the 60 package ecosystems supported by @ritualdev-lab/poly and poly-build, plus AI discovery manifests.",
+    "contact": {
+      "name": "RitualDev",
+      "url": "https://ritualdev.in",
+      "email": "hello@ritualdev.in"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/RITUALDEV-AI/poly/blob/main/LICENSE"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://poly.ritualdev.in",
+      "description": "Poly Official Website & Static Discovery Origin"
+    }
+  ],
+  "paths": {
+    "/api/v1/ecosystems.json": {
+      "get": {
+        "operationId": "listSupportedEcosystems",
+        "summary": "List all 60 supported package ecosystems",
+        "description": "Returns the full list of 60 ecosystems supported by Poly v0.7.1, including PURL patterns, upstream registries, and CLI install examples.",
+        "responses": {
+          "200": {
+            "description": "JSON array of all 60 package ecosystems",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "string",
+                      "example": "0.7.1"
+                    },
+                    "totalEcosystems": {
+                      "type": "integer",
+                      "example": 60
+                    },
+                    "ecosystems": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "type": "string"
+                          },
+                          "purl": {
+                            "type": "string"
+                          },
+                          "registry": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "command": {
+                            "type": "string"
+                          },
+                          "summary": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "operationId": "getLlmsSummary",
+        "summary": "Retrieve concise LLM orientation guide",
+        "responses": {
+          "200": {
+            "description": "Markdown-formatted llms.txt summary",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/llms-full.txt": {
+      "get": {
+        "operationId": "getLlmsFullDocs",
+        "summary": "Retrieve complete CLI, MCP, and Python SDK documentation",
+        "responses": {
+          "200": {
+            "description": "Comprehensive technical specification in plain text",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

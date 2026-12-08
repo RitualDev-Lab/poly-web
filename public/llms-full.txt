@@ -1,10 +1,12 @@
-# Poly — Complete Technical Reference & AI Agent Guide (v0.7.0)
+# Poly — Complete Technical Reference & AI Agent Guide (v0.7.1)
 
 Canonical URL: https://poly.ritualdev.in/
 AI Plugin Manifest: https://poly.ritualdev.in/.well-known/ai-plugin.json
+OpenAPI Spec: https://poly.ritualdev.in/api/v1/openapi.json
+Ecosystems JSON: https://poly.ritualdev.in/api/v1/ecosystems.json
 GitHub: https://github.com/RitualDev-Lab/poly
-npm: `@ritualdev-lab/poly` (`0.7.0`)
-PyPI: `poly-build` (`0.7.0`)
+npm: `@ritualdev-lab/poly` (`0.7.1`)
+PyPI: `poly-build` (`0.7.1`)
 MCP Server Name: `io.github.RitualDev-Lab/poly`
 License: MIT
 

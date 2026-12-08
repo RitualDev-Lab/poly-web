@@ -1,7 +1,11 @@
 User-agent: *
 Allow: /
 
+# Explicitly welcome AI Search, Answer Engines & Coding Agents
 User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
 Allow: /
 
 User-agent: OAI-SearchBot
@@ -10,17 +14,37 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
+User-agent: GoogleOther
+Allow: /
+
 User-agent: Applebot-Extended
 Allow: /
 
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://poly.ritualdev.in/sitemap.xml
+
+# Machine Discovery & AIO / LLM Endpoints
 # LLMs-Txt: https://poly.ritualdev.in/llms.txt
 # LLMs-Full-Txt: https://poly.ritualdev.in/llms-full.txt
 # LLMs-Small-Txt: https://poly.ritualdev.in/llms-small.txt
 # Well-Known-LLMs: https://poly.ritualdev.in/.well-known/llms.txt
+# AI-Plugin-Manifest: https://poly.ritualdev.in/.well-known/ai-plugin.json
+# OpenAPI-Spec: https://poly.ritualdev.in/api/v1/openapi.json
+# Ecosystems-JSON: https://poly.ritualdev.in/api/v1/ecosystems.json

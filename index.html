@@ -1,149 +1,333 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Poly — The Universal Polyglot CLI &amp; Dependency Orchestrator (60 Ecosystems)</title>
-    <meta name="description" content="The universal polyglot dependency orchestrator for 60 ecosystems across Languages, Containers (OCI/Docker), IaC (Terraform/OpenTofu/Helm/Ansible), Reproducible Builds (Bazel BCR/Nix/Guix), Editors/MCP, Game Engines, and OS Package Managers. Zero-latency PURL routing, cryptographic composite poly.lock, OSV CVE auto-heal, and AI agent MCP server." />
-    <meta name="keywords" content="polyglot CLI, package manager orchestrator, 60 ecosystems, npm uv cargo go zig, terraform opentofu docker oci helm, nix guix bazel bcr, homebrew winget apt aur, PURL package manager, composite lockfile, OSV vulnerability auto-heal, AI agent MCP tool, RitualDev" />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <link rel="canonical" href="https://poly.ritualdev.in/" />
-    <link rel="alternate" type="text/plain" href="https://poly.ritualdev.in/llms.txt" title="LLM Documentation" />
-    <link rel="alternate" type="text/plain" href="https://poly.ritualdev.in/llms-full.txt" title="Full LLM Documentation" />
-    <link rel="alternate" type="text/plain" href="https://poly.ritualdev.in/.well-known/llms.txt" title="RFC LLM Documentation" />
+    <meta name="theme-color" content="#0B0F17" />
+    <title>Poly — Universal Polyglot CLI, PURL &amp; MCP Dependency Orchestrator (60 Ecosystems)</title>
+    <meta
+      name="description"
+      content="The universal polyglot dependency orchestrator for 60 built-in ecosystems across Languages, Containers (OCI/Docker), IaC (Terraform/OpenTofu/Helm/Ansible), Reproducible Builds (Bazel BCR/Nix/Guix), Editors/MCP, Game Engines, and OS Package Managers. Zero-latency PURL routing, cryptographic composite poly.lock, OSV CVE auto-heal, and AI agent MCP server."
+    />
+    <meta
+      name="keywords"
+      content="polyglot CLI, package manager orchestrator, 60 ecosystems, npm uv cargo go zig, terraform opentofu docker oci helm, nix guix bazel bcr, homebrew winget apt aur, PURL package manager, composite poly.lock, OSV vulnerability auto-heal, AI agent MCP server, RitualDev"
+    />
+    <meta name="author" content="RitualDev Lab" />
+    <meta name="ai-content-declaration" content="human-authored, open-source MIT, 60-ecosystem specification" />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <meta name="geo.region" content="US;GB;CA;AU;IN;GLOBAL" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Canonical & Hreflang -->
+    <link rel="canonical" href="https://poly.ritualdev.in/" />
+    <link rel="alternate" hreflang="x-default" href="https://poly.ritualdev.in/" />
+    <link rel="alternate" hreflang="en" href="https://poly.ritualdev.in/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/og-image.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Machine Discovery, Sitemap & AIO / LLM Endpoints -->
+    <link rel="sitemap" type="application/xml" href="https://poly.ritualdev.in/sitemap.xml" title="Poly Sitemap" />
+    <link rel="alternate" type="text/plain" href="https://poly.ritualdev.in/llms.txt" title="Poly LLMs.txt Overview" />
+    <link rel="alternate" type="text/plain" href="https://poly.ritualdev.in/llms-small.txt" title="Poly Compact LLM Index" />
+    <link rel="alternate" type="text/markdown" href="https://poly.ritualdev.in/llms-full.txt" title="Poly Full LLM Reference" />
+    <link rel="alternate" type="text/plain" href="https://poly.ritualdev.in/.well-known/llms.txt" title="Poly RFC LLMs.txt" />
+    <link rel="openapi" type="application/json" href="https://poly.ritualdev.in/api/v1/openapi.json" title="Poly OpenAPI 3.1 Spec" />
+    <link rel="alternate" type="application/json" href="https://poly.ritualdev.in/api/v1/ecosystems.json" title="Poly 60-Ecosystem JSON Registry" />
+
+    <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Poly by RitualDev Lab" />
     <meta property="og:url" content="https://poly.ritualdev.in/" />
-    <meta property="og:title" content="Poly v0.7.0 — Universal Polyglot CLI Across 60 Ecosystems" />
-    <meta property="og:description" content="One CLI & MCP server across 60 ecosystems: Node, Python, Rust, Go, Zig, JVM, Docker/OCI, Terraform/OpenTofu, Nix, Bazel BCR, Guix, Editors, Game Engines & OS Package Managers." />
+    <meta property="og:title" content="Poly v0.7.1 — Universal Polyglot CLI Across 60 Ecosystems" />
+    <meta
+      property="og:description"
+      content="One CLI, PURL syntax &amp; MCP server across 60 ecosystems: Node, Python, Rust, Go, Zig, JVM, Docker/OCI, Terraform/OpenTofu, Nix, Bazel BCR, Guix, Editors, Game Engines &amp; OS Package Managers."
+    />
     <meta property="og:image" content="https://poly.ritualdev.in/og-image.png" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Poly CLI — One Universal Package Orchestrator Across 60 Ecosystems" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@RitualDevLab" />
     <meta name="twitter:url" content="https://poly.ritualdev.in/" />
-    <meta name="twitter:title" content="Poly v0.7.0 — Universal Polyglot CLI Across 60 Ecosystems" />
-    <meta name="twitter:description" content="Unified dependency orchestration, AST/manifest mutators & OSV auto-heal across 60 ecosystems." />
+    <meta name="twitter:title" content="Poly v0.7.1 — Universal Polyglot CLI Across 60 Ecosystems" />
+    <meta
+      name="twitter:description"
+      content="Unified dependency orchestration, PURL normalization, composite poly.lock &amp; OSV CVE auto-heal across 60 ecosystems."
+    />
     <meta name="twitter:image" content="https://poly.ritualdev.in/og-image.png" />
+    <meta name="twitter:image:alt" content="Poly v0.7.1 Universal Polyglot CLI Across 60 Ecosystems" />
 
-    <!-- JSON-LD Structured Data (AEO / GEO) -->
+    <!-- JSON-LD Structured Data (SEO / AEO / AIO) -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://ritualdev.in/#organization",
-          "name": "RitualDev Lab",
-          "url": "https://ritualdev.in/",
-          "sameAs": [
-            "https://github.com/RitualDev-Lab",
-            "https://github.com/RitualDev-Lab/poly",
-            "https://www.npmjs.com/package/@ritualdev-lab/poly",
-            "https://pypi.org/project/poly-build/"
-          ]
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://poly.ritualdev.in/#website",
-          "url": "https://poly.ritualdev.in/",
-          "name": "Poly",
-          "publisher": { "@id": "https://ritualdev.in/#organization" }
-        },
-        {
-          "@type": "SoftwareApplication",
-          "name": "Poly (@ritualdev-lab/poly)",
-          "applicationCategory": "DeveloperApplication",
-          "operatingSystem": "Linux, macOS, Windows",
-          "softwareVersion": "0.7.0",
-          "license": "https://opensource.org/licenses/MIT",
-          "url": "https://poly.ritualdev.in/",
-          "codeRepository": "https://github.com/RitualDev-Lab/poly",
-          "downloadUrl": "https://www.npmjs.com/package/@ritualdev-lab/poly",
-          "sameAs": [
-            "https://github.com/RitualDev-Lab/poly",
-            "https://www.npmjs.com/package/@ritualdev-lab/poly"
-          ],
-          "description": "Universal polyglot CLI and Model Context Protocol (MCP) dependency orchestrator supporting 60 built-in ecosystems across Languages, Containers, Cloud/IaC, Reproducible Builds, Editor Marketplaces, Game Engines, and OS Package Managers with composite poly.lock and OSV vulnerability auditing.",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "@id": "https://poly.ritualdev.in/#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Is the core Poly CLI completely free and open source?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. Poly CLI is 100% free under the permissive MIT license. You can use it locally and across unlimited CI runners forever."
-              }
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://ritualdev.in/#organization",
+            "name": "RitualDev Lab",
+            "url": "https://ritualdev.in/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://poly.ritualdev.in/favicon.svg"
             },
-            {
-              "@type": "Question",
-              "name": "What is the Hosted Remote CI Cache?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Our distributed cloud cache allows CI runners (GitHub Actions, GitLab CI, CircleCI) to share build artifacts and restored dependencies across branches and teams globally, cutting monorepo build durations by up to 84%."
-              }
+            "sameAs": [
+              "https://github.com/RitualDev-Lab",
+              "https://github.com/RitualDev-Lab/poly",
+              "https://www.npmjs.com/package/@ritualdev-lab/poly",
+              "https://pypi.org/project/poly-build/",
+              "https://twitter.com/RitualDevLab"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://poly.ritualdev.in/#website",
+            "url": "https://poly.ritualdev.in/",
+            "name": "Poly",
+            "description": "Universal Polyglot CLI, PURL Orchestrator & MCP Server across 60 Built-in Ecosystems",
+            "publisher": { "@id": "https://ritualdev.in/#organization" },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://poly.ritualdev.in/#webpage",
+            "url": "https://poly.ritualdev.in/",
+            "name": "Poly — Universal Polyglot CLI Across 60 Ecosystems",
+            "isPartOf": { "@id": "https://poly.ritualdev.in/#website" },
+            "about": { "@id": "https://poly.ritualdev.in/#software" },
+            "speakable": {
+              "@type": "SpeakableSpecification",
+              "cssSelector": [
+                "#hero-headline",
+                "#hero-description",
+                "#aeo-summary",
+                "#faq"
+              ]
             },
-            {
-              "@type": "Question",
-              "name": "Can Enterprise tier be deployed on-premises in air-gapped VPCs?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. The Enterprise tier includes a Docker/Helm appliance running fully inside AWS VPC, GCP, Azure, or air-gapped Kubernetes clusters with zero external telemetry."
+            "inLanguage": "en"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://poly.ritualdev.in/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "RitualDev",
+                "item": "https://ritualdev.in/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Poly CLI",
+                "item": "https://poly.ritualdev.in/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "60 Ecosystems",
+                "item": "https://poly.ritualdev.in/ecosystems/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "CLI & PURL Docs",
+                "item": "https://poly.ritualdev.in/docs/"
               }
-            },
-            {
-              "@type": "Question",
-              "name": "How does Poly fix CVE vulnerabilities?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Poly queries the OSV distributed database in real-time, identifies the minimal non-breaking upgrade for vulnerable dependencies, patches manifests, and regenerates poly.lock with zero drift."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Do you offer proof of concepts (PoC) for enterprise teams?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. We offer a 30-day guided enterprise pilot including a dedicated Solutions Architect to configure poly.toml, remote cache mirrors, and CI/CD pipelines."
-              }
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://poly.ritualdev.in/#software",
+            "name": "Poly (@ritualdev-lab/poly)",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "Package Manager & Dependency Orchestrator",
+            "operatingSystem": "Linux, macOS, Windows",
+            "softwareVersion": "0.7.1",
+            "softwareRequirements": "Node.js >= 20.0.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "url": "https://poly.ritualdev.in/",
+            "codeRepository": "https://github.com/RitualDev-Lab/poly",
+            "installUrl": "https://www.npmjs.com/package/@ritualdev-lab/poly",
+            "downloadUrl": "https://www.npmjs.com/package/@ritualdev-lab/poly",
+            "screenshot": "https://poly.ritualdev.in/og-image.png",
+            "publisher": { "@id": "https://ritualdev.in/#organization" },
+            "featureList": [
+              "60 built-in ecosystems across Languages, Containers, IaC, Reproducible Builds, Editors, MCP, Game Engines, and OS Package Managers",
+              "Standard PURL (pkg:<type>/...) and shorthand (<eco>:<pkg>) dependency normalization",
+              "Metadata-first lazy EngineRegistry for fast CLI startup",
+              "Pre-flight SPDX license firewall, quarantine window, and --ignore-scripts sandboxing",
+              "Deterministic composite monorepo lockfile (poly.lock) with SHA-256 drift checks",
+              "Real-time OSV vulnerability scanning and automated CVE remediation (poly audit --fix)",
+              "Native Model Context Protocol (MCP) stdio server for Cursor, Claude Code, and Windsurf"
+            ],
+            "sameAs": [
+              "https://github.com/RitualDev-Lab/poly",
+              "https://www.npmjs.com/package/@ritualdev-lab/poly",
+              "https://pypi.org/project/poly-build/"
+            ],
+            "description": "Universal polyglot CLI and Model Context Protocol (MCP) dependency orchestrator supporting 60 built-in ecosystems across Languages, Containers, Cloud/IaC, Reproducible Builds, Editor Marketplaces, Game Engines, and OS Package Managers with composite poly.lock and OSV vulnerability auditing.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
             }
-          ]
-        }
-      ]
-    }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://poly.ritualdev.in/#dataset",
+            "name": "Poly 60-Ecosystem Registry & PURL Mapping Dataset",
+            "description": "Structured JSON specification of all 60 built-in package ecosystems, manifest patterns, PURL types, and sample Poly CLI commands.",
+            "url": "https://poly.ritualdev.in/api/v1/ecosystems.json",
+            "isAccessibleForFree": true,
+            "license": "https://opensource.org/licenses/MIT",
+            "creator": { "@id": "https://ritualdev.in/#organization" },
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://poly.ritualdev.in/api/v1/ecosystems.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "text/plain",
+                "contentUrl": "https://poly.ritualdev.in/llms-full.txt"
+              }
+            ]
+          },
+          {
+            "@type": "HowTo",
+            "@id": "https://poly.ritualdev.in/#howto",
+            "name": "How to manage dependencies across 60 ecosystems with Poly",
+            "description": "Install Poly, add dependencies using unified PURL/prefix syntax, verify poly.lock, and auto-remediate CVEs across polyglot monorepos.",
+            "totalTime": "PT2M",
+            "tool": [
+              { "@type": "HowToTool", "name": "@ritualdev-lab/poly CLI" }
+            ],
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Install Poly CLI",
+                "text": "Install globally via npm (npm i -g @ritualdev-lab/poly), Homebrew (brew install RitualDev-Lab/tap/poly), or PyPI (pip install poly-build)."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Add dependencies across ecosystems",
+                "text": "Run poly add npm:zod, poly add pypi:fastapi, poly add cargo:tokio, poly add zig:mitchellh/libxev@0.2.0, or poly add terraform:hashicorp/aws@5.75.0."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Verify lockfile drift and fix CVEs",
+                "text": "Run poly lock --verify to check SHA-256 manifest parity across members and poly audit --fix to remediate vulnerable packages via OSV."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "Connect AI coding agents via MCP",
+                "text": "Run poly mcp (or npx -y @ritualdev-lab/poly mcp) inside Cursor, Claude Code, or Windsurf for sandboxed, token-efficient dependency orchestration."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://poly.ritualdev.in/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is the core Poly CLI completely free and open source?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Poly CLI (@ritualdev-lab/poly v0.7.1) is 100% free under the permissive MIT license. You can use it locally and across unlimited CI runners forever."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Poly handle differences across 60 package ecosystems?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Poly acts as a normalized control plane over native package managers. It normalizes PURL and <ecosystem>:<name> specs into a unified PackageSpec, auto-detects nearby manifests/lockfiles, lazy-loads lightweight ecosystem adapters, and dispatches through native multi-CLI engines (e.g. pnpm/bun/uv/cargo) or Tier-2 manifest mutators (Maven, Gradle, Elixir, Swift, Zig, Terraform)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the Hosted Remote CI Cache?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Our distributed cloud cache allows CI runners (GitHub Actions, GitLab CI, CircleCI) to share build artifacts and restored dependencies across branches and teams globally, cutting monorepo build durations by up to 84%."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can Enterprise tier be deployed on-premises in air-gapped VPCs?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The Enterprise tier includes a Docker/Helm appliance running fully inside AWS VPC, GCP, Azure, or air-gapped Kubernetes clusters with zero external telemetry."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Poly fix CVE vulnerabilities?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Poly queries the OSV distributed database in real-time (including Debian, Alpine, RPM, Arch, Bioconductor, npm, PyPI, Cargo, and Go), identifies the minimal non-breaking upgrade for vulnerable dependencies, patches manifests, and regenerates poly.lock with zero drift."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you offer proof of concepts (PoC) for enterprise teams?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We offer a 30-day guided enterprise pilot including a dedicated Solutions Architect to configure poly.toml, remote cache mirrors, and CI/CD pipelines."
+                }
+              }
+            ]
+          }
+        ]
+      }
     </script>
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body class="bg-[#0B0F17] text-slate-100 font-sans selection:bg-sky-500/30 selection:text-sky-200 antialiased overflow-x-hidden min-h-screen">
     <div id="root">
       <main class="max-w-4xl mx-auto px-6 py-16">
-        <h1>One Universal CLI for 60 Ecosystems (Poly v0.7.0)</h1>
-        <p>Poly orchestrates dependencies across 60 built-in ecosystems (Node.js, Python, Rust, Go, Zig, JVM/Google Maven/JitPack, Clojars, Docker/OCI, Terraform/OpenTofu, Helm, Ansible, Nix, Bazel BCR, Guix, Homebrew, WinGet, APT/DNF/AUR/APK, VS Code, MCP, Unity OpenUPM &amp; Godot) with PURL resolution, deterministic composite poly.lock, OSV CVE auto-heal, and native MCP integration for AI coding agents.</p>
+        <h1 id="hero-headline">One Universal CLI for 60 Ecosystems (Poly v0.7.1)</h1>
+        <p id="hero-description">
+          Poly orchestrates dependencies across 60 built-in ecosystems (Node.js, Python, Rust, Go, Zig, JVM/Google Maven/JitPack, Clojars, Docker/OCI, Terraform/OpenTofu, Helm, Ansible, Nix, Bazel BCR, Guix, Homebrew, WinGet, APT/DNF/AUR/APK, VS Code, MCP, Unity OpenUPM &amp; Godot) with PURL resolution, deterministic composite poly.lock, OSV CVE auto-heal, and native MCP integration for AI coding agents.
+        </p>
+        <p>
+          Explore: <a href="/ecosystems/">60 Ecosystems Matrix</a> · <a href="/docs/">CLI &amp; PURL Docs</a> · <a href="/faq/">Architecture &amp; Security FAQ</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a>
+        </p>
         <pre><code>npm install -g @ritualdev-lab/poly
 poly add npm:zod
 poly add pypi:fastapi
 poly add cargo:tokio
-poly audit --fix</code></pre>
-        <h2>Frequently Asked Questions</h2>
-        <dl>
+poly audit --fix
+poly mcp</code></pre>
+        <h2 id="faq">Frequently Asked Questions</h2>
+        <dl id="aeo-summary">
           <dt>Is the core Poly CLI completely free and open source?</dt>
-          <dd>Yes. Poly CLI is 100% free under the permissive MIT license.</dd>
+          <dd>Yes. Poly CLI (@ritualdev-lab/poly v0.7.1) is 100% free under the permissive MIT license.</dd>
+          <dt>How does Poly handle differences across 60 package ecosystems?</dt>
+          <dd>Poly normalizes PURL and shorthand coordinates into a single PackageSpec, detects manifests automatically, lazy-loads lightweight ecosystem adapters, and dispatches via native multi-CLI engines or Tier-2 manifest mutators.</dd>
           <dt>What is the Hosted Remote CI Cache?</dt>
           <dd>Our distributed cloud cache shares build artifacts across CI runners globally, cutting monorepo build times by up to 84%.</dd>
           <dt>Can Enterprise tier be deployed on-premises in air-gapped VPCs?</dt>

@@ -19,7 +19,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenContact }) => 
               </span>
               <span className="text-xl font-black text-white tracking-tight">poly</span>
               <span className="text-xs px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800/60 font-mono">
-                v0.7.0
+                v0.7.1
               </span>
             </div>
             <p className="text-slate-400 text-xs sm:text-sm max-w-sm leading-relaxed">
@@ -102,11 +102,36 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDocs, onOpenContact }) => 
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">Resources</h4>
             <ul className="space-y-2 text-xs">
               <li>
+                <a href="/ecosystems/" className="hover:text-white transition-colors text-sky-400">
+                  60 Ecosystems Matrix
+                </a>
+              </li>
+              <li>
+                <a href="/docs/" className="hover:text-white transition-colors">
+                  Static CLI &amp; PURL Docs
+                </a>
+              </li>
+              <li>
+                <a href="/faq/" className="hover:text-white transition-colors">
+                  Architecture &amp; Security FAQ
+                </a>
+              </li>
+              <li>
+                <a href="/llms.txt" className="hover:text-white transition-colors font-mono">
+                  llms.txt &amp; AI Spec
+                </a>
+              </li>
+              <li>
+                <a href="/sitemap.xml" className="hover:text-white transition-colors font-mono">
+                  sitemap.xml
+                </a>
+              </li>
+              <li>
                 <button
                   onClick={() => onOpenDocs("quickstart")}
                   className="hover:text-white transition-colors"
                 >
-                  Quickstart
+                  Interactive Quickstart
                 </button>
               </li>
               <li>
