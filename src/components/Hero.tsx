@@ -45,7 +45,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDocs, onOpenContact }) => {
           className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs text-slate-300 mb-8 shadow-inner hover:border-sky-500/50 transition-colors cursor-pointer group"
         >
           <span className="flex h-2 w-2 rounded-full bg-sky-400 animate-ping" />
-          <span className="font-semibold text-white">Poly v0.7.0 Released</span>
+          <span className="font-semibold text-white">Poly v0.7.1 Released</span>
           <span className="text-slate-500">•</span>
           <span className="text-sky-400 group-hover:underline">
             60 Built-in Ecosystems &amp; Autonomous AI Agent Orchestration &rarr;
@@ -53,7 +53,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDocs, onOpenContact }) => {
         </div>
 
         {/* Main Headline */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-5xl mx-auto leading-[1.1] mb-6">
+        <h1
+          id="hero-headline"
+          className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-5xl mx-auto leading-[1.1] mb-6"
+        >
           One Universal CLI for{" "}
           <span className="bg-gradient-to-r from-sky-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
             60 Ecosystems
@@ -61,7 +64,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDocs, onOpenContact }) => {
         </h1>
 
         {/* Subtitle */}
-        <p className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed mb-10">
+        <p
+          id="hero-description"
+          className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed mb-10"
+        >
           Stop juggling{" "}
           <code className="text-sky-300 bg-sky-950/60 px-1.5 py-0.5 rounded text-sm font-mono">
             pnpm

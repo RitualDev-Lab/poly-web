@@ -1,0 +1,569 @@
+{
+  "schemaVersion": "1.0.0",
+  "package": "@ritualdev-lab/poly",
+  "pypiPackage": "poly-build",
+  "version": "0.7.1",
+  "totalEcosystems": 60,
+  "generatedAt": "2026-12-08",
+  "repository": "https://github.com/RITUALDEV-AI/poly",
+  "categories": [
+    {
+      "name": "Language & Application Runtimes",
+      "count": 19
+    },
+    {
+      "name": "Systems & Scientific Languages",
+      "count": 20
+    },
+    {
+      "name": "AI, Editors, Cloud & Containers",
+      "count": 10
+    },
+    {
+      "name": "OS & System Package Managers",
+      "count": 11
+    }
+  ],
+  "ecosystems": [
+    {
+      "id": "npm",
+      "name": "npm",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:npm/<name>@<version>",
+      "registry": "https://registry.npmjs.org",
+      "command": "poly add npm:zod",
+      "summary": "JavaScript and TypeScript packages from the npm registry."
+    },
+    {
+      "id": "jsr",
+      "name": "JSR",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:jsr/@<scope>/<name>@<version>",
+      "registry": "https://jsr.io",
+      "command": "poly add jsr:@std/path",
+      "summary": "TypeScript-first JavaScript registry packages."
+    },
+    {
+      "id": "pypi",
+      "name": "PyPI",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:pypi/<name>@<version>",
+      "registry": "https://pypi.org",
+      "command": "poly add pypi:fastapi",
+      "summary": "Python wheels and source distributions via PyPI."
+    },
+    {
+      "id": "conda",
+      "name": "Conda",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:conda/<name>@<version>",
+      "registry": "https://anaconda.org",
+      "command": "poly add conda:numpy",
+      "summary": "Cross-platform data science and Python/C++ packages via Conda."
+    },
+    {
+      "id": "cargo",
+      "name": "Cargo (crates.io)",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:cargo/<name>@<version>",
+      "registry": "https://crates.io",
+      "command": "poly add cargo:serde",
+      "summary": "Rust crates with Cargo.toml and Cargo.lock sync."
+    },
+    {
+      "id": "go",
+      "name": "Go Modules",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:golang/<module>@<version>",
+      "registry": "https://proxy.golang.org",
+      "command": "poly add go:github.com/gin-gonic/gin",
+      "summary": "Go modules resolved through proxy.golang.org and go.mod."
+    },
+    {
+      "id": "nuget",
+      "name": "NuGet",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:nuget/<name>@<version>",
+      "registry": "https://api.nuget.org",
+      "command": "poly add nuget:Newtonsoft.Json",
+      "summary": ".NET and C# assemblies from NuGet."
+    },
+    {
+      "id": "composer",
+      "name": "Composer (Packagist)",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:composer/<vendor>/<name>@<version>",
+      "registry": "https://packagist.org",
+      "command": "poly add composer:laravel/framework",
+      "summary": "PHP packages managed via Composer and Packagist."
+    },
+    {
+      "id": "gem",
+      "name": "RubyGems",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:gem/<name>@<version>",
+      "registry": "https://rubygems.org",
+      "command": "poly add gem:rails",
+      "summary": "Ruby gems from RubyGems.org."
+    },
+    {
+      "id": "pub",
+      "name": "Pub (Dart / Flutter)",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:pub/<name>@<version>",
+      "registry": "https://pub.dev",
+      "command": "poly add pub:riverpod",
+      "summary": "Dart and Flutter packages hosted on pub.dev."
+    },
+    {
+      "id": "maven",
+      "name": "Maven Central",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:maven/<group>/<artifact>@<version>",
+      "registry": "https://repo1.maven.org/maven2",
+      "command": "poly add maven:com.google.guava:guava",
+      "summary": "JVM libraries from Maven Central."
+    },
+    {
+      "id": "gradle",
+      "name": "Gradle Plugins & JVM",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:maven/<group>/<artifact>@<version>",
+      "registry": "https://plugins.gradle.org",
+      "command": "poly add gradle:org.springframework.boot:spring-boot-starter-web",
+      "summary": "Gradle dependencies and JVM build modules."
+    },
+    {
+      "id": "sbt",
+      "name": "sbt (Scala)",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:maven/<group>/<artifact>@<version>",
+      "registry": "https://repo1.maven.org/maven2",
+      "command": "poly add sbt:org.typelevel:cats-core_3",
+      "summary": "Scala artifacts managed with sbt."
+    },
+    {
+      "id": "hex",
+      "name": "Hex (Elixir / Erlang)",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:hex/<name>@<version>",
+      "registry": "https://hex.pm",
+      "command": "poly add hex:phoenix",
+      "summary": "Elixir and Erlang/OTP packages from Hex.pm."
+    },
+    {
+      "id": "rebar3",
+      "name": "Rebar3 (Erlang)",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:hex/<name>@<version>",
+      "registry": "https://hex.pm",
+      "command": "poly add rebar3:cowboy",
+      "summary": "Erlang OTP dependencies via Rebar3."
+    },
+    {
+      "id": "swift",
+      "name": "Swift Package Manager",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:swift/<owner>/<repo>@<version>",
+      "registry": "https://swiftpackageindex.com",
+      "command": "poly add swift:apple/swift-argument-parser",
+      "summary": "Swift packages for macOS, iOS, and Linux servers."
+    },
+    {
+      "id": "cocoapods",
+      "name": "CocoaPods",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:cocoapods/<name>@<version>",
+      "registry": "https://cdn.cocoapods.org",
+      "command": "poly add cocoapods:Alamofire",
+      "summary": "Apple platform pods for iOS and macOS."
+    },
+    {
+      "id": "carthage",
+      "name": "Carthage",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:github/<owner>/<repo>@<version>",
+      "registry": "https://github.com",
+      "command": "poly add carthage:SnapKit/SnapKit",
+      "summary": "Decentralized Cocoa framework dependencies."
+    },
+    {
+      "id": "expo",
+      "name": "Expo (React Native)",
+      "category": "Language & Application Runtimes",
+      "purl": "pkg:npm/<name>@<version>",
+      "registry": "https://registry.npmjs.org",
+      "command": "poly add expo:expo-router",
+      "summary": "Expo SDK and React Native mobile modules."
+    },
+    {
+      "id": "conan",
+      "name": "Conan",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:conan/<name>@<version>",
+      "registry": "https://center.conan.io",
+      "command": "poly add conan:fmt",
+      "summary": "C and C++ binary packages from ConanCenter."
+    },
+    {
+      "id": "vcpkg",
+      "name": "vcpkg",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:generic/<name>@<version>",
+      "registry": "https://vcpkg.io",
+      "command": "poly add vcpkg:nlohmann-json",
+      "summary": "Cross-platform C/C++ ports managed via vcpkg."
+    },
+    {
+      "id": "meson",
+      "name": "Meson WrapDB",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:generic/<name>@<version>",
+      "registry": "https://wrapdb.mesonbuild.com",
+      "command": "poly add meson:zlib",
+      "summary": "Meson subproject wrap dependencies for C/C++ builds."
+    },
+    {
+      "id": "julia",
+      "name": "Julia General Registry",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:julia/<name>@<version>",
+      "registry": "https://juliahub.com",
+      "command": "poly add julia:DataFrames",
+      "summary": "Julia scientific computing packages."
+    },
+    {
+      "id": "hackage",
+      "name": "Hackage",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:hackage/<name>@<version>",
+      "registry": "https://hackage.haskell.org",
+      "command": "poly add hackage:aeson",
+      "summary": "Haskell libraries from Hackage."
+    },
+    {
+      "id": "stackage",
+      "name": "Stackage",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:hackage/<name>@<version>",
+      "registry": "https://www.stackage.org",
+      "command": "poly add stackage:servant",
+      "summary": "Curated Haskell snapshot package sets."
+    },
+    {
+      "id": "cran",
+      "name": "CRAN",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:cran/<name>@<version>",
+      "registry": "https://cran.r-project.org",
+      "command": "poly add cran:ggplot2",
+      "summary": "R statistical and visualization packages from CRAN."
+    },
+    {
+      "id": "bioconductor",
+      "name": "Bioconductor",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:bioconductor/<name>@<version>",
+      "registry": "https://bioconductor.org",
+      "command": "poly add bioconductor:GenomicRanges",
+      "summary": "Bioinformatics R packages from Bioconductor."
+    },
+    {
+      "id": "cpan",
+      "name": "CPAN / MetaCPAN",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:cpan/<name>@<version>",
+      "registry": "https://fastapi.metacpan.org",
+      "command": "poly add cpan:Mojolicious",
+      "summary": "Perl modules and distributions from CPAN."
+    },
+    {
+      "id": "luarocks",
+      "name": "LuaRocks",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:luarocks/<name>@<version>",
+      "registry": "https://luarocks.org",
+      "command": "poly add luarocks:lpeg",
+      "summary": "Lua modules and native rocks."
+    },
+    {
+      "id": "nimble",
+      "name": "Nimble",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:nimble/<name>@<version>",
+      "registry": "https://nimble.directory",
+      "command": "poly add nimble:jester",
+      "summary": "Nim language packages via Nimble."
+    },
+    {
+      "id": "opam",
+      "name": "opam (OCaml)",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:opam/<name>@<version>",
+      "registry": "https://opam.ocaml.org",
+      "command": "poly add opam:core",
+      "summary": "OCaml packages from opam repository."
+    },
+    {
+      "id": "dub",
+      "name": "DUB (D Language)",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:dub/<name>@<version>",
+      "registry": "https://code.dlang.org",
+      "command": "poly add dub:vibe-d",
+      "summary": "D programming language libraries on code.dlang.org."
+    },
+    {
+      "id": "shards",
+      "name": "Shards (Crystal)",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:github/<owner>/<repo>@<version>",
+      "registry": "https://crystalshards.org",
+      "command": "poly add shards:kemalcr/kemal",
+      "summary": "Crystal libraries and shards."
+    },
+    {
+      "id": "haxelib",
+      "name": "Haxelib",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:generic/<name>@<version>",
+      "registry": "https://lib.haxe.org",
+      "command": "poly add haxelib:openfl",
+      "summary": "Cross-target Haxe libraries."
+    },
+    {
+      "id": "fpm",
+      "name": "Fortran Package Manager (fpm)",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:generic/<name>@<version>",
+      "registry": "https://fpm.fortran-lang.org",
+      "command": "poly add fpm:stdlib",
+      "summary": "Modern Fortran packages via fpm."
+    },
+    {
+      "id": "zig",
+      "name": "Zig Packages",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:generic/<name>@<version>",
+      "registry": "https://ziglang.org",
+      "command": "poly add zig:zap",
+      "summary": "Zig build.zig.zon dependencies."
+    },
+    {
+      "id": "clojars",
+      "name": "Clojars",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:clojars/<group>/<artifact>@<version>",
+      "registry": "https://clojars.org",
+      "command": "poly add clojars:ring/ring-core",
+      "summary": "Clojure and ClojureScript libraries on Clojars."
+    },
+    {
+      "id": "elm",
+      "name": "Elm Packages",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:elm/<author>/<package>@<version>",
+      "registry": "https://package.elm-lang.org",
+      "command": "poly add elm:elm/json",
+      "summary": "Elm frontend packages."
+    },
+    {
+      "id": "pursuit",
+      "name": "Pursuit (PureScript)",
+      "category": "Systems & Scientific Languages",
+      "purl": "pkg:generic/<name>@<version>",
+      "registry": "https://pursuit.purescript.org",
+      "command": "poly add pursuit:purescript-aff",
+      "summary": "PureScript packages documented on Pursuit."
+    },
+    {
+      "id": "mcp",
+      "name": "MCP Registry",
+      "category": "AI, Editors, Cloud & Containers",
+      "purl": "pkg:mcp/<name>@<version>",
+      "registry": "https://registry.modelcontextprotocol.io",
+      "command": "poly add mcp:filesystem",
+      "summary": "Model Context Protocol servers and AI tool integrations."
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code Marketplace",
+      "category": "AI, Editors, Cloud & Containers",
+      "purl": "pkg:vscode/<publisher>/<extension>@<version>",
+      "registry": "https://marketplace.visualstudio.com",
+      "command": "poly add vscode:dbaeumer.vscode-eslint",
+      "summary": "Visual Studio Code editor extensions."
+    },
+    {
+      "id": "openvsx",
+      "name": "Open VSX Registry",
+      "category": "AI, Editors, Cloud & Containers",
+      "purl": "pkg:openvsx/<publisher>/<extension>@<version>",
+      "registry": "https://open-vsx.org",
+      "command": "poly add openvsx:esbenp.prettier-vscode",
+      "summary": "Vendor-neutral open VS Code compatible extensions."
+    },
+    {
+      "id": "docker",
+      "name": "Docker Hub / OCI",
+      "category": "AI, Editors, Cloud & Containers",
+      "purl": "pkg:docker/<name>@<tag>",
+      "registry": "https://hub.docker.com",
+      "command": "poly add docker:postgres:16-alpine",
+      "summary": "OCI container images resolved by digest or tag."
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform Registry",
+      "category": "AI, Editors, Cloud & Containers",
+      "purl": "pkg:terraform/<namespace>/<name>/<provider>@<version>",
+      "registry": "https://registry.terraform.io",
+      "command": "poly add terraform:hashicorp/aws",
+      "summary": "Infrastructure-as-code providers and modules."
+    },
+    {
+      "id": "helm",
+      "name": "Helm / Artifact Hub",
+      "category": "AI, Editors, Cloud & Containers",
+      "purl": "pkg:helm/<repo>/<chart>@<version>",
+      "registry": "https://artifacthub.io",
+      "command": "poly add helm:bitnami/nginx",
+      "summary": "Kubernetes Helm charts indexed on Artifact Hub."
+    },
+    {
+      "id": "ansible",
+      "name": "Ansible Galaxy",
+      "category": "AI, Editors, Cloud & Containers",
+      "purl": "pkg:ansible/<namespace>/<collection>@<version>",
+      "registry": "https://galaxy.ansible.com",
+      "command": "poly add ansible:community.general",
+      "summary": "Ansible collections and roles from Ansible Galaxy."
+    },
+    {
+      "id": "openupm",
+      "name": "OpenUPM (Unity)",
+      "category": "AI, Editors, Cloud & Containers",
+      "purl": "pkg:npm/<name>@<version>",
+      "registry": "https://package.openupm.com",
+      "command": "poly add openupm:com.cysharp.unitask",
+      "summary": "Open-source Unity game engine UPM packages."
+    },
+    {
+      "id": "godot",
+      "name": "Godot Asset Library",
+      "category": "AI, Editors, Cloud & Containers",
+      "purl": "pkg:generic/<name>@<version>",
+      "registry": "https://godotengine.org/asset-library",
+      "command": "poly add godot:gdunit4",
+      "summary": "Godot Engine plugins and game assets."
+    },
+    {
+      "id": "bcr",
+      "name": "Bazel Central Registry",
+      "category": "AI, Editors, Cloud & Containers",
+      "purl": "pkg:bazel/<name>@<version>",
+      "registry": "https://bcr.bazel.build",
+      "command": "poly add bcr:rules_go",
+      "summary": "Bazel Bzlmod build modules."
+    },
+    {
+      "id": "nix",
+      "name": "Nix / Nixpkgs",
+      "category": "OS & System Package Managers",
+      "purl": "pkg:nix/<name>@<version>",
+      "registry": "https://search.nixos.org",
+      "command": "poly add nix:ripgrep",
+      "summary": "Reproducible declarative packages from Nixpkgs."
+    },
+    {
+      "id": "guix",
+      "name": "GNU Guix",
+      "category": "OS & System Package Managers",
+      "purl": "pkg:guix/<name>@<version>",
+      "registry": "https://packages.guix.gnu.org",
+      "command": "poly add guix:hello",
+      "summary": "Transactional GNU Guix functional packages."
+    },
+    {
+      "id": "homebrew",
+      "name": "Homebrew",
+      "category": "OS & System Package Managers",
+      "purl": "pkg:brew/<name>@<version>",
+      "registry": "https://formulae.brew.sh",
+      "command": "poly add homebrew:jq",
+      "summary": "macOS and Linux formulae and casks via Homebrew."
+    },
+    {
+      "id": "macports",
+      "name": "MacPorts",
+      "category": "OS & System Package Managers",
+      "purl": "pkg:macports/<name>@<version>",
+      "registry": "https://ports.macports.org",
+      "command": "poly add macports:git",
+      "summary": "macOS software ports from MacPorts."
+    },
+    {
+      "id": "scoop",
+      "name": "Scoop",
+      "category": "OS & System Package Managers",
+      "purl": "pkg:scoop/<name>@<version>",
+      "registry": "https://scoop.sh",
+      "command": "poly add scoop:fd",
+      "summary": "Windows developer CLI tools via Scoop buckets."
+    },
+    {
+      "id": "winget",
+      "name": "WinGet",
+      "category": "OS & System Package Managers",
+      "purl": "pkg:winget/<id>@<version>",
+      "registry": "https://winstall.app",
+      "command": "poly add winget:Git.Git",
+      "summary": "Windows Package Manager applications and SDKs."
+    },
+    {
+      "id": "chocolatey",
+      "name": "Chocolatey",
+      "category": "OS & System Package Managers",
+      "purl": "pkg:chocolatey/<name>@<version>",
+      "registry": "https://community.chocolatey.org",
+      "command": "poly add chocolatey:7zip",
+      "summary": "Windows software packages from Chocolatey."
+    },
+    {
+      "id": "apt",
+      "name": "APT (Debian / Ubuntu)",
+      "category": "OS & System Package Managers",
+      "purl": "pkg:deb/debian/<name>@<version>",
+      "registry": "https://packages.debian.org",
+      "command": "poly add apt:curl",
+      "summary": "Debian and Ubuntu native APT system packages."
+    },
+    {
+      "id": "dnf",
+      "name": "DNF (Fedora / RHEL)",
+      "category": "OS & System Package Managers",
+      "purl": "pkg:rpm/fedora/<name>@<version>",
+      "registry": "https://packages.fedoraproject.org",
+      "command": "poly add dnf:htop",
+      "summary": "Fedora and Enterprise Linux RPM packages."
+    },
+    {
+      "id": "pacman",
+      "name": "Pacman (Arch Linux)",
+      "category": "OS & System Package Managers",
+      "purl": "pkg:alpm/arch/<name>@<version>",
+      "registry": "https://archlinux.org/packages",
+      "command": "poly add pacman:neovim",
+      "summary": "Arch Linux official repository packages."
+    },
+    {
+      "id": "apk",
+      "name": "APK (Alpine Linux)",
+      "category": "OS & System Package Managers",
+      "purl": "pkg:apk/alpine/<name>@<version>",
+      "registry": "https://pkgs.alpinelinux.org",
+      "command": "poly add apk:ca-certificates",
+      "summary": "Minimal Alpine Linux container and system packages."
+    }
+  ]
+}

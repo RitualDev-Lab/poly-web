@@ -95,7 +95,7 @@ export const TerminalDemo: React.FC = () => {
       badge: "Semver Intelligence",
       output: [
         {
-          text: "⚡ [poly v0.7.0] Scanning outdated dependencies across configured workspace ecosystems...",
+          text: "⚡ [poly v0.7.1] Scanning outdated dependencies across configured workspace ecosystems...",
           color: "text-sky-400",
           bold: true,
         },

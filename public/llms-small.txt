@@ -1,5 +1,6 @@
 # Poly (Compact)
-> Universal Polyglot CLI & MCP Orchestrator — 60 Built-in Ecosystems (v0.7.0)
-URL: https://poly.ritualdev.in/ | npm: @ritualdev-lab/poly@0.7.0 | Repo: https://github.com/RitualDev-Lab/poly
+> Universal Polyglot CLI & MCP Orchestrator — 60 Built-in Ecosystems (v0.7.1)
+URL: https://poly.ritualdev.in/ | npm: @ritualdev-lab/poly@0.7.1 | PyPI: poly-build@0.7.1 | Repo: https://github.com/RitualDev-Lab/poly
 Scope: JS/TS, Python/Bioc, Rust, Go, Zig, JVM/Google Maven/JitPack/Clojars, Nim/OCaml/D/Crystal/Elm/PureScript, VS Code/OpenVSX/MCP, Docker/OCI, Terraform/OpenTofu, Helm, Ansible, OpenUPM/Godot, Bazel BCR, Nix, Guix, Homebrew, Scoop, WinGet, Choco, APT/DNF/Pacman/APK.
+Static Index: https://poly.ritualdev.in/ecosystems/ | JSON API: https://poly.ritualdev.in/api/v1/ecosystems.json
 Full Reference: https://poly.ritualdev.in/llms-full.txt

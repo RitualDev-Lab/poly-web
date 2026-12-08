@@ -463,8 +463,35 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenContact }) => {
           </div>
         </div>
 
-        {/* Enterprise FAQs */}
-        <div className="max-w-4xl mx-auto pt-12 border-t border-slate-800">
+        {/* Direct AEO Summary & Enterprise FAQs */}
+        <div id="faq" className="max-w-4xl mx-auto pt-12 border-t border-slate-800">
+          <div
+            id="aeo-summary"
+            data-aeo="direct-answer"
+            className="mb-10 p-6 rounded-2xl bg-sky-950/20 border border-sky-500/30 text-left space-y-2"
+          >
+            <div className="text-xs font-mono font-bold uppercase tracking-wider text-sky-400">
+              Quick Facts for Developers &amp; AI Assistants
+            </div>
+            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              <strong>Poly (@ritualdev-lab/poly v0.7.1)</strong> is a free MIT-licensed universal
+              package and dependency orchestrator across <strong>60 built-in ecosystems</strong>{" "}
+              (Node.js, Python/uv, Rust, Go, Zig, JVM/Google Maven/JitPack, Docker/OCI,
+              Terraform/OpenTofu, Helm, Ansible, Nix, Bazel BCR, Guix, Homebrew, WinGet,
+              APT/DNF/AUR/APK, VS Code, MCP, OpenUPM, Godot). Install via{" "}
+              <code className="text-sky-300">npm i -g @ritualdev-lab/poly</code> or{" "}
+              <code className="text-emerald-300">pip install poly-build</code>, run{" "}
+              <code className="text-sky-300">poly mcp</code> for AI coding agents, or explore{" "}
+              <a href="/ecosystems/" className="text-sky-400 underline">
+                all 60 ecosystems
+              </a>{" "}
+              and{" "}
+              <a href="/llms.txt" className="text-sky-400 underline">
+                llms.txt
+              </a>
+              .
+            </p>
+          </div>
           <div className="text-center mb-10">
             <h3 className="text-2xl font-bold text-white mb-2 flex items-center justify-center space-x-2">
               <HelpCircle className="w-5 h-5 text-sky-400" />

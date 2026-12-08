@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poly FAQ — Universal Package Manager &amp; MCP Server Questions (v0.7.1)</title>
+  <meta name="description" content="Answers to common questions about @ritualdev-lab/poly, poly-build, supported package ecosystems, MCP agent tooling, OSV security auditing, and MIT licensing." />
+  <meta name="keywords" content="Poly FAQ, universal package manager questions, poly-build, @ritualdev-lab/poly MCP" />
+  <meta name="author" content="RitualDev" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#030712" />
+  <meta name="ai-content-declaration" content="human-authored-technical-documentation" />
+  <link rel="canonical" href="https://poly.ritualdev.in/faq/" />
+  <link rel="alternate" hreflang="en" href="https://poly.ritualdev.in/faq/" />
+  <link rel="alternate" hreflang="x-default" href="https://poly.ritualdev.in/faq/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt Summary" href="/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLMs Full Documentation" href="/llms-full.txt" />
+  <link rel="alternate" type="application/json" title="OpenAPI 3.1 Spec" href="/api/v1/openapi.json" />
+  <link rel="alternate" type="application/json" title="60 Ecosystems Index" href="/api/v1/ecosystems.json" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Poly — RitualDev" />
+  <meta property="og:url" content="https://poly.ritualdev.in/faq/" />
+  <meta property="og:title" content="Poly FAQ — Universal Package Manager &amp; MCP Server Questions (v0.7.1)" />
+  <meta property="og:description" content="Answers to common questions about @ritualdev-lab/poly, poly-build, supported package ecosystems, MCP agent tooling, OSV security auditing, and MIT licensing." />
+  <meta property="og:image" content="https://poly.ritualdev.in/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@RitualdevAi" />
+  <meta name="twitter:title" content="Poly FAQ — Universal Package Manager &amp; MCP Server Questions (v0.7.1)" />
+  <meta name="twitter:description" content="Answers to common questions about @ritualdev-lab/poly, poly-build, supported package ecosystems, MCP agent tooling, OSV security auditing, and MIT licensing." />
+  <meta name="twitter:image" content="https://poly.ritualdev.in/og-image.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","@id":"https://poly.ritualdev.in/faq/#faq","url":"https://poly.ritualdev.in/faq/","name":"Poly CLI & MCP Frequently Asked Questions (v0.7.1)","mainEntity":[{"@type":"Question","name":"What is Poly (@ritualdev-lab/poly)?","acceptedAnswer":{"@type":"Answer","text":"Poly v0.7.1 is an MIT-licensed universal package manager CLI, MCP server (55 tools), and Python SDK (poly-build) built by RitualDev. It unifies search, installation, unified lockfiles (poly.lock), security auditing (OSV.dev and deps.dev), SBOM generation (CycloneDX 1.5 and SPDX 2.3), and registry publishing across 60 package ecosystems through one PURL syntax."}},{"@type":"Question","name":"How do I install Poly?","acceptedAnswer":{"@type":"Answer","text":"Install globally with npm (`npm install -g @ritualdev-lab/poly`), zero-install with `npx @ritualdev-lab/poly`, or install the Python CLI/SDK with `pip install poly-build`. macOS, Linux, and Windows standalone installers are also served at `https://poly.ritualdev.in/install.sh` and `https://poly.ritualdev.in/install.ps1`."}},{"@type":"Question","name":"Which package ecosystems does Poly support?","acceptedAnswer":{"@type":"Answer","text":"Poly v0.7.1 ships native adapters for 60 built-in ecosystems spanning npm, JSR, PyPI, Conda, Cargo, Go, NuGet, Composer, RubyGems, Pub, Maven, Gradle, sbt, Hex, Rebar3, Swift, CocoaPods, Carthage, Expo, Conan, vcpkg, Meson, Julia, Hackage, Stackage, CRAN, Bioconductor, CPAN, LuaRocks, Nimble, opam, DUB, Shards, Haxelib, fpm, Zig, Clojars, Elm, Pursuit, MCP, VS Code, Open VSX, Docker, Terraform, Helm, Ansible, OpenUPM, Godot, BCR, Nix, Guix, Homebrew, MacPorts, Scoop, WinGet, Chocolatey, APT, DNF, Pacman, and APK."}},{"@type":"Question","name":"How does Poly work with Claude Desktop, Cursor, and AI coding agents?","acceptedAnswer":{"@type":"Answer","text":"Run `poly mcp-server` (or configure `npx -y @ritualdev-lab/poly mcp-server`) to expose 55 structured Model Context Protocol tools so AI coding assistants can search registries, inspect dependency trees, check OSV CVEs, edit manifests, and export SBOMs safely inside an isolated sandbox."}},{"@type":"Question","name":"How does Poly verify package security and supply-chain integrity?","acceptedAnswer":{"@type":"Answer","text":"`poly audit` and `poly doctor` cross-reference every locked dependency against OSV.dev advisories and OpenSSF Scorecard / deps.dev metadata, validate lockfile integrity hashes, scan for typosquatting and malicious install scripts, and optionally seal credentials via an OS-backed keychain."}},{"@type":"Question","name":"Does Poly replace npm, pip, or cargo, or work alongside them?","acceptedAnswer":{"@type":"Answer","text":"Poly works directly alongside native manifests and lockfiles while giving monorepos a single control plane (`poly.toml` and `poly.lock`), native wrapper delegation (`poly exec`), unified SBOM exports (`poly sbom`), and parallel CI caching."}},{"@type":"Question","name":"Is Poly free and open source?","acceptedAnswer":{"@type":"Answer","text":"Yes. The core Poly CLI, 60-ecosystem adapters, 55-tool MCP server, and `poly-build` Python SDK are free and MIT-licensed on GitHub at RITUALDEV-AI/poly. Paid plans (`Poly Team` and `Poly Enterprise`) cover shared remote team caches, SAML SSO, signed SLSA attestations, and private mirror appliances."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://poly.ritualdev.in/"},{"@type":"ListItem","position":2,"name":"FAQ","item":"https://poly.ritualdev.in/faq/"}]}]}</script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #030712;
+      --surface: #0b1120;
+      --surface-2: #111827;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0%, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(3, 7, 18, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+    .links a { color: var(--muted); font-weight: 500; }
+    .links a[aria-current="page"], .links a:hover { color: #fff; text-decoration: none; }
+    main { padding: 40px 20px 72px; max-width: 1120px; margin: 0 auto; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.85rem); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+    h2 { font-size: 1.45rem; margin: 36px 0 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    h3 { font-size: 1.05rem; margin: 0 0 6px; color: #fff; }
+    p { color: #cbd5e1; margin: 0 0 14px; }
+    .aeo-box {
+      margin: 22px 0 30px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .aeo-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 10px; }
+    pre {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      color: #e2e8f0;
+    }
+    code.inline {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      color: #7dd3fc;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .foot-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .foot-links a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Primary Navigation">
+      <a class="brand" href="/">
+        <span>Poly CLI &amp; MCP</span>
+        <span class="badge">v0.7.1</span>
+      </a>
+      <div class="links">
+        <a href="/">Overview</a>
+        <a href="/ecosystems/">60 Ecosystems</a>
+        <a href="/docs/">Docs &amp; CLI</a>
+        <a href="/faq/" aria-current="page">FAQ</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="https://ritualdev.in">RitualDev</a>
+        <a href="https://github.com/RITUALDEV-AI/poly">GitHub</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    
+    <div class="breadcrumb"><a href="/">Home</a> / FAQ</div>
+    <h1>Poly v0.7.1 Frequently Asked Questions</h1>
+    <p>Direct answers on Poly installation, the 60 supported registries, MCP server security, and licensing.</p>
+      <article class="card" style="margin-bottom: 14px;" data-aeo="direct-answer">
+        <h3>What is Poly (@ritualdev-lab/poly)?</h3>
+        <p style="margin-bottom:0; color:#cbd5e1;">Poly v0.7.1 is an MIT-licensed universal package manager CLI, MCP server (55 tools), and Python SDK (poly-build) built by RitualDev. It unifies search, installation, unified lockfiles (poly.lock), security auditing (OSV.dev and deps.dev), SBOM generation (CycloneDX 1.5 and SPDX 2.3), and registry publishing across 60 package ecosystems through one PURL syntax.</p>
+      </article>
+      <article class="card" style="margin-bottom: 14px;" data-aeo="direct-answer">
+        <h3>How do I install Poly?</h3>
+        <p style="margin-bottom:0; color:#cbd5e1;">Install globally with npm (`npm install -g @ritualdev-lab/poly`), zero-install with `npx @ritualdev-lab/poly`, or install the Python CLI/SDK with `pip install poly-build`. macOS, Linux, and Windows standalone installers are also served at `https://poly.ritualdev.in/install.sh` and `https://poly.ritualdev.in/install.ps1`.</p>
+      </article>
+      <article class="card" style="margin-bottom: 14px;" data-aeo="direct-answer">
+        <h3>Which package ecosystems does Poly support?</h3>
+        <p style="margin-bottom:0; color:#cbd5e1;">Poly v0.7.1 ships native adapters for 60 built-in ecosystems spanning npm, JSR, PyPI, Conda, Cargo, Go, NuGet, Composer, RubyGems, Pub, Maven, Gradle, sbt, Hex, Rebar3, Swift, CocoaPods, Carthage, Expo, Conan, vcpkg, Meson, Julia, Hackage, Stackage, CRAN, Bioconductor, CPAN, LuaRocks, Nimble, opam, DUB, Shards, Haxelib, fpm, Zig, Clojars, Elm, Pursuit, MCP, VS Code, Open VSX, Docker, Terraform, Helm, Ansible, OpenUPM, Godot, BCR, Nix, Guix, Homebrew, MacPorts, Scoop, WinGet, Chocolatey, APT, DNF, Pacman, and APK.</p>
+      </article>
+      <article class="card" style="margin-bottom: 14px;" data-aeo="direct-answer">
+        <h3>How does Poly work with Claude Desktop, Cursor, and AI coding agents?</h3>
+        <p style="margin-bottom:0; color:#cbd5e1;">Run `poly mcp-server` (or configure `npx -y @ritualdev-lab/poly mcp-server`) to expose 55 structured Model Context Protocol tools so AI coding assistants can search registries, inspect dependency trees, check OSV CVEs, edit manifests, and export SBOMs safely inside an isolated sandbox.</p>
+      </article>
+      <article class="card" style="margin-bottom: 14px;" data-aeo="direct-answer">
+        <h3>How does Poly verify package security and supply-chain integrity?</h3>
+        <p style="margin-bottom:0; color:#cbd5e1;">`poly audit` and `poly doctor` cross-reference every locked dependency against OSV.dev advisories and OpenSSF Scorecard / deps.dev metadata, validate lockfile integrity hashes, scan for typosquatting and malicious install scripts, and optionally seal credentials via an OS-backed keychain.</p>
+      </article>
+      <article class="card" style="margin-bottom: 14px;" data-aeo="direct-answer">
+        <h3>Does Poly replace npm, pip, or cargo, or work alongside them?</h3>
+        <p style="margin-bottom:0; color:#cbd5e1;">Poly works directly alongside native manifests and lockfiles while giving monorepos a single control plane (`poly.toml` and `poly.lock`), native wrapper delegation (`poly exec`), unified SBOM exports (`poly sbom`), and parallel CI caching.</p>
+      </article>
+      <article class="card" style="margin-bottom: 14px;" data-aeo="direct-answer">
+        <h3>Is Poly free and open source?</h3>
+        <p style="margin-bottom:0; color:#cbd5e1;">Yes. The core Poly CLI, 60-ecosystem adapters, 55-tool MCP server, and `poly-build` Python SDK are free and MIT-licensed on GitHub at RITUALDEV-AI/poly. Paid plans (`Poly Team` and `Poly Enterprise`) cover shared remote team caches, SAML SSO, signed SLSA attestations, and private mirror appliances.</p>
+      </article>
+  </main>
+  <footer>
+    <div class="foot-inner">
+      <span>Poly v0.7.1 — MIT Open Source by <a href="https://ritualdev.in">RitualDev</a></span>
+      <div class="foot-links">
+        <a href="/ecosystems/">Ecosystems</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/api/v1/ecosystems.json">Ecosystems JSON</a>
+        <a href="/api/v1/openapi.json">OpenAPI 3.1</a>
+        <a href="/.well-known/ai-plugin.json">AI Plugin</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
