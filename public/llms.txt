@@ -1,37 +1,11 @@
 # Poly
-> The Universal Polyglot CLI & Model Context Protocol (MCP) Dependency Orchestrator — 60 Ecosystems (v0.7.1)
 
-Canonical Website: https://poly.ritualdev.in/
-Repository: https://github.com/RitualDev-Lab/poly
-npm Package: @ritualdev-lab/poly (v0.7.1)
-PyPI Package: poly-build (v0.7.1)
-MCP Server Name: io.github.RitualDev-Lab/poly
-License: MIT
+> Universal polyglot CLI & MCP dependency orchestrator across 60 ecosystems (`@ritualdev-lab/poly@0.7.2`, `poly-build==0.7.2`).
 
-## Overview
-Poly (`v0.7.1`) orchestrates **60 built-in ecosystems** across Languages & Compilers (Node.js/`pnpm`/`bun`/`deno`, JSR, Expo, Python/`uv`, Conda, Rust, Go, .NET/NuGet, PHP Composer, RubyGems, Dart Pub, C++ Conan/vcpkg/Meson, Julia, Maven/Gradle/SBT with Google Android Maven & JitPack, Clojars, Elixir Hex/Rebar3, Swift/CocoaPods/Carthage, Haskell Hackage/Stackage, R CRAN/Bioconductor, Perl CPAN, LuaRocks, Nimble, OCaml OPAM, D Dub, Crystal Shards, Haxe Haxelib, Fortran fpm, Zig ZON AST, Elm, PureScript Spago/Pursuit), Editor Marketplaces & AI (`vscode`, `openvsx`, `mcp`), Containers & Cloud/IaC (`docker`/OCI v2, `terraform`/`opentofu`, `helm`/Artifact Hub, `ansible`), Game Engines (`openupm`, `godot`), Reproducible Builds (`bcr` Bazel Central Registry, `nix` Flakes, `guix`), and OS Package Managers (`homebrew`, `macports`, `scoop`, `winget`, `chocolatey`, `apt`, `dnf`, `pacman`/AUR, `apk`).
-
-## Quick Start
-```bash
-npm install -g @ritualdev-lab/poly
-poly add npm:zod
-poly add pypi:fastapi
-poly add zig:mitchellh/libxev@0.2.0
-poly add gradle:androidx.core:core-ktx@1.13.1
-poly add terraform:hashicorp/aws@5.75.0
-poly outdated --json
-poly audit --fix
-poly mcp
-```
-
-## Pages & Machine Discovery
-- 60 Ecosystems Reference: https://poly.ritualdev.in/ecosystems/
-- CLI & PURL Docs: https://poly.ritualdev.in/docs/
-- FAQ & Security Architecture: https://poly.ritualdev.in/faq/
-- Full Reference: https://poly.ritualdev.in/llms-full.txt
-- Compact Index: https://poly.ritualdev.in/llms-small.txt
-- RFC Endpoint: https://poly.ritualdev.in/.well-known/llms.txt
-- AI Plugin Manifest: https://poly.ritualdev.in/.well-known/ai-plugin.json
-- OpenAPI 3.1 Spec: https://poly.ritualdev.in/api/v1/openapi.json
-- Ecosystems JSON API: https://poly.ritualdev.in/api/v1/ecosystems.json
-- Sitemap: https://poly.ritualdev.in/sitemap.xml
+- **Canonical Origin**: https://poly.ritualdev.in/
+- **Sitemap (Primary Discovery Index)**: https://poly.ritualdev.in/sitemap.xml
+- **Developer Q&A Recipes**: https://poly.ritualdev.in/recipes/
+- **CLI & MCP Docs**: https://poly.ritualdev.in/docs/
+- **FAQ & Security**: https://poly.ritualdev.in/faq/
+- **60 Ecosystems Matrix**: https://poly.ritualdev.in/ecosystems/
+- **Repository**: https://github.com/RitualDev-Lab/poly

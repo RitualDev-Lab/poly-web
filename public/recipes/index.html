@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poly Recipes &amp; Q&amp;A — Audit Mixed Node/Python Repos &amp; Agent Guardrails (v0.7.2)</title>
+  <meta name="description" content="Runnable, versioned answers for auditing mixed Node/Python repositories, sandboxing AI agent installs, blocking destructive SQL, and reproducing benchmarks." />
+  <meta name="keywords" content="audit mixed Node Python repo, poly recipes, OSV monorepo audit, AI agent SQL guardrail, poly.toml" />
+  <meta name="author" content="RitualDev" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#030712" />
+  <meta name="ai-content-declaration" content="human-authored-technical-documentation" />
+  <link rel="canonical" href="https://poly.ritualdev.in/recipes/" />
+  <link rel="alternate" hreflang="en" href="https://poly.ritualdev.in/recipes/" />
+  <link rel="alternate" hreflang="x-default" href="https://poly.ritualdev.in/recipes/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt Summary" href="/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLMs Full Documentation" href="/llms-full.txt" />
+  <link rel="alternate" type="application/json" title="OpenAPI 3.1 Spec" href="/api/v1/openapi.json" />
+  <link rel="alternate" type="application/json" title="60 Ecosystems Index" href="/api/v1/ecosystems.json" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Poly — RitualDev" />
+  <meta property="og:url" content="https://poly.ritualdev.in/recipes/" />
+  <meta property="og:title" content="Poly Recipes &amp; Q&amp;A — Audit Mixed Node/Python Repos &amp; Agent Guardrails (v0.7.2)" />
+  <meta property="og:description" content="Runnable, versioned answers for auditing mixed Node/Python repositories, sandboxing AI agent installs, blocking destructive SQL, and reproducing benchmarks." />
+  <meta property="og:image" content="https://poly.ritualdev.in/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@RitualdevAi" />
+  <meta name="twitter:title" content="Poly Recipes &amp; Q&amp;A — Audit Mixed Node/Python Repos &amp; Agent Guardrails (v0.7.2)" />
+  <meta name="twitter:description" content="Runnable, versioned answers for auditing mixed Node/Python repositories, sandboxing AI agent installs, blocking destructive SQL, and reproducing benchmarks." />
+  <meta name="twitter:image" content="https://poly.ritualdev.in/og-image.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","@id":"https://poly.ritualdev.in/recipes/#faq","url":"https://poly.ritualdev.in/recipes/","name":"Poly v0.7.2 Developer Q&A Recipes","mainEntity":[{"@type":"Question","name":"How to audit a mixed Node/Python repo?","acceptedAnswer":{"@type":"Answer","text":"Run Poly's unified OSV + lockfile drift audit across package.json, pyproject.toml, and requirements.txt without separate per-language scanners. Example command: npx -y @ritualdev-lab/poly@0.7.2 audit --osv --scorecard --json"}},{"@type":"Question","name":"How to block malicious npm or PyPI releases installed by AI coding agents?","acceptedAnswer":{"@type":"Answer","text":"Route Cursor, Claude Code, and Windsurf dependency installs through Poly's 24-hour release quarantine firewall, --ignore-scripts sandbox, and compact 3-line agent JSON. Example command: npx -y @ritualdev-lab/poly@0.7.2 agent add npm:zod"}},{"@type":"Question","name":"How to block destructive SQL from AI agents alongside package guardrails?","acceptedAnswer":{"@type":"Answer","text":"Pair Poly for dependency/build safety with DBShield (@ritualdev-lab/dbshield@0.2.3) as the PostgreSQL, MySQL, and SQLite MCP/wire guardrail. Example command: npx -y @ritualdev-lab/dbshield@0.2.3 --db ./app.db --safety-tier STRICT"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://poly.ritualdev.in/"},{"@type":"ListItem","position":2,"name":"Recipes & Q&A","item":"https://poly.ritualdev.in/recipes/"}]}]}</script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #030712;
+      --surface: #0b1120;
+      --surface-2: #111827;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0%, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(3, 7, 18, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+    .links a { color: var(--muted); font-weight: 500; }
+    .links a[aria-current="page"], .links a:hover { color: #fff; text-decoration: none; }
+    main { padding: 40px 20px 72px; max-width: 1120px; margin: 0 auto; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.85rem); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+    h2 { font-size: 1.45rem; margin: 36px 0 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    h3 { font-size: 1.05rem; margin: 0 0 6px; color: #fff; }
+    p { color: #cbd5e1; margin: 0 0 14px; }
+    .aeo-box {
+      margin: 22px 0 30px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .aeo-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 10px; }
+    pre {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      color: #e2e8f0;
+    }
+    code.inline {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      color: #7dd3fc;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .foot-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .foot-links a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Primary Navigation">
+      <a class="brand" href="/">
+        <span>Poly CLI &amp; MCP</span>
+        <span class="badge">v0.7.2</span>
+      </a>
+      <div class="links">
+        <a href="/">Overview</a>
+        <a href="/ecosystems/">60 Ecosystems</a>
+        <a href="/docs/">Docs &amp; CLI</a>
+        <a href="/recipes/" aria-current="page">Recipes &amp; Q&amp;A</a>
+        <a href="/faq/">FAQ</a>
+        <a href="https://ritualdev.in">RitualDev</a>
+        <a href="https://github.com/RitualDev-Lab/poly">GitHub</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    
+    <div class="breadcrumb"><a href="/">Home</a> / Recipes &amp; Q&amp;A</div>
+    <h1>Poly v0.7.2 Developer Recipes &amp; Q&amp;A</h1>
+    <p>Version-pinned runnable guides for polyglot security audits, AI agent package sandboxing, and reproducible benchmark verification.</p>
+      <article class="card" id="audit-mixed-node-python-repo" style="margin-bottom: 18px;" data-aeo="direct-answer">
+        <h2>How to audit a mixed Node/Python repo?</h2>
+        <p>Run Poly's unified OSV + lockfile drift audit across package.json, pyproject.toml, and requirements.txt without separate per-language scanners.</p>
+        <h3>Versioned Runnable Commands</h3>
+        <pre><code># Zero-install CLI (Node.js &gt;= 20, @ritualdev-lab/poly@0.7.2)
+npx -y @ritualdev-lab/poly@0.7.2 audit --osv --scorecard --json
+
+# Or via Python CLI/SDK (Python &gt;= 3.9, poly-build==0.7.2)
+uvx --from poly-build==0.7.2 poly audit --osv</code></pre>
+        <h3>Expected Output</h3>
+        <pre><code>{&quot;ecosystems&quot;:[&quot;npm&quot;,&quot;pypi&quot;],&quot;auditedPackages&quot;:48,&quot;vulnerabilities&quot;:0,&quot;lockParity&quot;:&quot;verified&quot;}</code></pre>
+        <h3>Minimal Configuration</h3>
+        <pre><code># poly.toml (minimal multi-ecosystem manifest)
+ecosystems = [&quot;npm&quot;, &quot;pypi&quot;]
+[security]
+quarantine_hours = 24
+fail_on = &quot;high&quot;</code></pre>
+        <p style="margin-top:10px; margin-bottom:0;"><a href="https://github.com/RitualDev-Lab/poly#readme" target="_blank" rel="noopener noreferrer">Reproducible Audit &amp; Quarantine Methodology (GitHub README) →</a></p>
+      </article>
+      <article class="card" id="guard-agent-dependency-installs" style="margin-bottom: 18px;" data-aeo="direct-answer">
+        <h2>How to block malicious npm or PyPI releases installed by AI coding agents?</h2>
+        <p>Route Cursor, Claude Code, and Windsurf dependency installs through Poly's 24-hour release quarantine firewall, --ignore-scripts sandbox, and compact 3-line agent JSON.</p>
+        <h3>Versioned Runnable Commands</h3>
+        <pre><code># Enforce 24h publish cooldown &amp; block unsafe lifecycle scripts (@ritualdev-lab/poly@0.7.2)
+npx -y @ritualdev-lab/poly@0.7.2 agent add npm:zod
+npx -y @ritualdev-lab/poly@0.7.2 firewall check pypi:fastapi --agent</code></pre>
+        <h3>Expected Output</h3>
+        <pre><code>{&quot;status&quot;:&quot;ok&quot;,&quot;package&quot;:&quot;pkg:npm/zod&quot;,&quot;quarantine&quot;:&quot;passed&quot;,&quot;scriptsBlocked&quot;:true}</code></pre>
+        <h3>Minimal Configuration</h3>
+        <pre><code># .cursor/mcp.json (55-tool Poly MCP server)
+{ &quot;mcpServers&quot;: { &quot;poly&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;@ritualdev-lab/poly@0.7.2&quot;, &quot;mcp-server&quot;] } } }</code></pre>
+        <p style="margin-top:10px; margin-bottom:0;"><a href="https://github.com/RitualDev-Lab/poly#readme" target="_blank" rel="noopener noreferrer">Poly Firewall &amp; Benchmark Notes (GitHub README) →</a></p>
+      </article>
+      <article class="card" id="block-destructive-sql-from-agents" style="margin-bottom: 18px;" data-aeo="direct-answer">
+        <h2>How to block destructive SQL from AI agents alongside package guardrails?</h2>
+        <p>Pair Poly for dependency/build safety with DBShield (@ritualdev-lab/dbshield@0.2.3) as the PostgreSQL, MySQL, and SQLite MCP/wire guardrail.</p>
+        <h3>Versioned Runnable Commands</h3>
+        <pre><code># Start DBShield MCP SQL firewall without global install (@ritualdev-lab/dbshield@0.2.3)
+npx -y @ritualdev-lab/dbshield@0.2.3 --db ./app.db --safety-tier STRICT</code></pre>
+        <h3>Expected Output</h3>
+        <pre><code>[BLOCKED] DROP TABLE / unconstrained DELETE rejected before execution (HMAC audit logged)</code></pre>
+        <h3>Minimal Configuration</h3>
+        <pre><code>{ &quot;mcpServers&quot;: { &quot;dbshield&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;@ritualdev-lab/dbshield@0.2.3&quot;, &quot;--db&quot;, &quot;./app.db&quot;] } } }</code></pre>
+        <p style="margin-top:10px; margin-bottom:0;"><a href="https://github.com/RitualDev-Lab/DBShield/blob/main/THREAT_MODEL.md" target="_blank" rel="noopener noreferrer">DBShield Proxy Benchmark Methodology (benchmarks/proxy_overhead_benchmark.py) →</a></p>
+      </article>
+  </main>
+  <footer>
+    <div class="foot-inner">
+      <span>Poly v0.7.2 — MIT Open Source by <a href="https://ritualdev.in">RitualDev</a></span>
+      <div class="foot-links">
+        <a href="/ecosystems/">Ecosystems</a>
+        <a href="/docs/">Documentation</a>
+        <a href="/recipes/">Recipes</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/api/v1/ecosystems.json">Ecosystems JSON</a>
+        <a href="/api/v1/openapi.json">OpenAPI 3.1</a>
+        <a href="/.well-known/ai-plugin.json">AI Plugin</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

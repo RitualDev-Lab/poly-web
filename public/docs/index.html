@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Poly Documentation — CLI, 55-Tool MCP Server &amp; Python SDK v0.7.1</title>
+  <title>Poly Documentation — CLI, 55-Tool MCP Server &amp; Python SDK v0.7.2</title>
   <meta name="description" content="Install @ritualdev-lab/poly or poly-build, search 60 ecosystems, audit OSV vulnerabilities, export CycloneDX/SPDX SBOMs, and run the 55-tool MCP server." />
   <meta name="keywords" content="poly cli documentation, @ritualdev-lab/poly, poly-build pypi, poly mcp-server, poly audit, poly sbom" />
   <meta name="author" content="RitualDev" />
@@ -23,17 +23,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Poly — RitualDev" />
   <meta property="og:url" content="https://poly.ritualdev.in/docs/" />
-  <meta property="og:title" content="Poly Documentation — CLI, 55-Tool MCP Server &amp; Python SDK v0.7.1" />
+  <meta property="og:title" content="Poly Documentation — CLI, 55-Tool MCP Server &amp; Python SDK v0.7.2" />
   <meta property="og:description" content="Install @ritualdev-lab/poly or poly-build, search 60 ecosystems, audit OSV vulnerabilities, export CycloneDX/SPDX SBOMs, and run the 55-tool MCP server." />
   <meta property="og:image" content="https://poly.ritualdev.in/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@RitualdevAi" />
-  <meta name="twitter:title" content="Poly Documentation — CLI, 55-Tool MCP Server &amp; Python SDK v0.7.1" />
+  <meta name="twitter:title" content="Poly Documentation — CLI, 55-Tool MCP Server &amp; Python SDK v0.7.2" />
   <meta name="twitter:description" content="Install @ritualdev-lab/poly or poly-build, search 60 ecosystems, audit OSV vulnerabilities, export CycloneDX/SPDX SBOMs, and run the 55-tool MCP server." />
   <meta name="twitter:image" content="https://poly.ritualdev.in/og-image.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://poly.ritualdev.in/docs/#article","headline":"Poly CLI, MCP Server & Python SDK Documentation (v0.7.1)","description":"Installation guide, CLI command reference, 55-tool Model Context Protocol (MCP) setup, SBOM generation, OSV auditing, and poly-build Python SDK examples.","url":"https://poly.ritualdev.in/docs/","author":{"@type":"Organization","name":"RitualDev","url":"https://ritualdev.in"},"version":"0.7.1"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://poly.ritualdev.in/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://poly.ritualdev.in/docs/"}]},{"@type":"HowTo","name":"Install Poly CLI and connect its 55-tool MCP server","step":[{"@type":"HowToStep","position":1,"name":"Install Poly CLI globally","text":"Run `npm install -g @ritualdev-lab/poly` or `pip install poly-build`."},{"@type":"HowToStep","position":2,"name":"Initialize or inspect a polyglot workspace","text":"Run `poly doctor` to detect all manifests across npm, Python, Rust, Go, and container files."},{"@type":"HowToStep","position":3,"name":"Start the MCP server for Claude, Cursor, or Windsurf","text":"Configure `npx -y @ritualdev-lab/poly mcp-server` in your MCP client config."}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://poly.ritualdev.in/docs/#article","headline":"Poly CLI, MCP Server & Python SDK Documentation (v0.7.2)","description":"Installation guide, CLI command reference, 55-tool Model Context Protocol (MCP) setup, SBOM generation, OSV auditing, and poly-build Python SDK examples.","url":"https://poly.ritualdev.in/docs/","author":{"@type":"Organization","name":"RitualDev","url":"https://ritualdev.in"},"version":"0.7.2"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://poly.ritualdev.in/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://poly.ritualdev.in/docs/"}]},{"@type":"HowTo","name":"Install Poly CLI and connect its 55-tool MCP server","step":[{"@type":"HowToStep","position":1,"name":"Install Poly CLI globally","text":"Run `npm install -g @ritualdev-lab/poly` or `pip install poly-build`."},{"@type":"HowToStep","position":2,"name":"Initialize or inspect a polyglot workspace","text":"Run `poly doctor` to detect all manifests across npm, Python, Rust, Go, and container files."},{"@type":"HowToStep","position":3,"name":"Start the MCP server for Claude, Cursor, or Windsurf","text":"Configure `npx -y @ritualdev-lab/poly mcp-server` in your MCP client config."}]}]}</script>
   <style>
     :root {
       color-scheme: dark;
@@ -178,23 +178,23 @@
     <nav class="nav" aria-label="Primary Navigation">
       <a class="brand" href="/">
         <span>Poly CLI &amp; MCP</span>
-        <span class="badge">v0.7.1</span>
+        <span class="badge">v0.7.2</span>
       </a>
       <div class="links">
         <a href="/">Overview</a>
         <a href="/ecosystems/">60 Ecosystems</a>
         <a href="/docs/" aria-current="page">Docs &amp; CLI</a>
+        <a href="/recipes/">Recipes &amp; Q&amp;A</a>
         <a href="/faq/">FAQ</a>
-        <a href="/llms.txt">llms.txt</a>
         <a href="https://ritualdev.in">RitualDev</a>
-        <a href="https://github.com/RITUALDEV-AI/poly">GitHub</a>
+        <a href="https://github.com/RitualDev-Lab/poly">GitHub</a>
       </div>
     </nav>
   </header>
   <main>
     
     <div class="breadcrumb"><a href="/">Home</a> / Documentation</div>
-    <h1>Poly v0.7.1 CLI, MCP &amp; SDK Documentation</h1>
+    <h1>Poly v0.7.2 CLI, MCP &amp; SDK Documentation</h1>
     <p>One command-line interface and Python SDK for polyglot dependencies, lockfiles, vulnerability auditing, and AI agent tooling.</p>
     <div class="aeo-box" data-aeo="direct-answer">
       <div class="aeo-label">Quick Reference</div>
@@ -263,10 +263,11 @@ audit_report = client.audit(".")</code></pre>
   </main>
   <footer>
     <div class="foot-inner">
-      <span>Poly v0.7.1 — MIT Open Source by <a href="https://ritualdev.in">RitualDev</a></span>
+      <span>Poly v0.7.2 — MIT Open Source by <a href="https://ritualdev.in">RitualDev</a></span>
       <div class="foot-links">
         <a href="/ecosystems/">Ecosystems</a>
         <a href="/docs/">Documentation</a>
+        <a href="/recipes/">Recipes</a>
         <a href="/faq/">FAQ</a>
         <a href="/api/v1/ecosystems.json">Ecosystems JSON</a>
         <a href="/api/v1/openapi.json">OpenAPI 3.1</a>

@@ -8,8 +8,8 @@ const publicDir = path.join(rootDir, "public");
 
 const SITE_URL = "https://poly.ritualdev.in";
 const HUB_URL = "https://ritualdev.in";
-const REPO_URL = "https://github.com/RITUALDEV-AI/poly";
-const VERSION = "0.7.1";
+const REPO_URL = "https://github.com/RitualDev-Lab/poly";
+const VERSION = "0.7.2";
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const ECOSYSTEMS = [
@@ -573,7 +573,7 @@ const FAQS = [
   },
   {
     q: "Which package ecosystems does Poly support?",
-    a: "Poly v0.7.1 ships native adapters for 60 built-in ecosystems spanning npm, JSR, PyPI, Conda, Cargo, Go, NuGet, Composer, RubyGems, Pub, Maven, Gradle, sbt, Hex, Rebar3, Swift, CocoaPods, Carthage, Expo, Conan, vcpkg, Meson, Julia, Hackage, Stackage, CRAN, Bioconductor, CPAN, LuaRocks, Nimble, opam, DUB, Shards, Haxelib, fpm, Zig, Clojars, Elm, Pursuit, MCP, VS Code, Open VSX, Docker, Terraform, Helm, Ansible, OpenUPM, Godot, BCR, Nix, Guix, Homebrew, MacPorts, Scoop, WinGet, Chocolatey, APT, DNF, Pacman, and APK.",
+    a: `Poly v${VERSION} ships native adapters for 60 built-in ecosystems spanning npm, JSR, PyPI, Conda, Cargo, Go, NuGet, Composer, RubyGems, Pub, Maven, Gradle, sbt, Hex, Rebar3, Swift, CocoaPods, Carthage, Expo, Conan, vcpkg, Meson, Julia, Hackage, Stackage, CRAN, Bioconductor, CPAN, LuaRocks, Nimble, opam, DUB, Shards, Haxelib, fpm, Zig, Clojars, Elm, Pursuit, MCP, VS Code, Open VSX, Docker, Terraform, Helm, Ansible, OpenUPM, Godot, BCR, Nix, Guix, Homebrew, MacPorts, Scoop, WinGet, Chocolatey, APT, DNF, Pacman, and APK.`,
   },
   {
     q: "How does Poly work with Claude Desktop, Cursor, and AI coding agents?",
@@ -589,7 +589,7 @@ const FAQS = [
   },
   {
     q: "Is Poly free and open source?",
-    a: "Yes. The core Poly CLI, 60-ecosystem adapters, 55-tool MCP server, and `poly-build` Python SDK are free and MIT-licensed on GitHub at RITUALDEV-AI/poly. Paid plans (`Poly Team` and `Poly Enterprise`) cover shared remote team caches, SAML SSO, signed SLSA attestations, and private mirror appliances.",
+    a: "Yes. The core Poly CLI, 60-ecosystem adapters, 55-tool MCP server, and `poly-build` Python SDK are free and MIT-licensed on GitHub at RitualDev-Lab/poly. Paid plans (`Poly Team` and `Poly Enterprise`) cover shared remote team caches, SAML SSO, signed SLSA attestations, and private mirror appliances.",
   },
 ];
 
@@ -798,8 +798,8 @@ function renderShell({ title, description, canonicalPath, keywords, jsonLd, body
         <a href="/">Overview</a>
         <a href="/ecosystems/"${canonicalPath === "/ecosystems/" ? ' aria-current="page"' : ""}>60 Ecosystems</a>
         <a href="/docs/"${canonicalPath === "/docs/" ? ' aria-current="page"' : ""}>Docs &amp; CLI</a>
+        <a href="/recipes/"${canonicalPath === "/recipes/" ? ' aria-current="page"' : ""}>Recipes &amp; Q&amp;A</a>
         <a href="/faq/"${canonicalPath === "/faq/" ? ' aria-current="page"' : ""}>FAQ</a>
-        <a href="/llms.txt">llms.txt</a>
         <a href="${HUB_URL}">RitualDev</a>
         <a href="${REPO_URL}">GitHub</a>
       </div>
@@ -814,6 +814,7 @@ function renderShell({ title, description, canonicalPath, keywords, jsonLd, body
       <div class="foot-links">
         <a href="/ecosystems/">Ecosystems</a>
         <a href="/docs/">Documentation</a>
+        <a href="/recipes/">Recipes</a>
         <a href="/faq/">FAQ</a>
         <a href="/api/v1/ecosystems.json">Ecosystems JSON</a>
         <a href="/api/v1/openapi.json">OpenAPI 3.1</a>
@@ -901,8 +902,7 @@ const openApiSpec = {
       get: {
         operationId: "listSupportedEcosystems",
         summary: "List all 60 supported package ecosystems",
-        description:
-          "Returns the full list of 60 ecosystems supported by Poly v0.7.1, including PURL patterns, upstream registries, and CLI install examples.",
+        description: `Returns the full list of 60 ecosystems supported by Poly v${VERSION}, including PURL patterns, upstream registries, and CLI install examples.`,
         responses: {
           200: {
             description: "JSON array of all 60 package ecosystems",
@@ -1228,11 +1228,124 @@ ${faqCards}`,
   }),
 );
 
+// 6b. Write public/recipes/index.html (Canonical AEO/GEO Q&A & Versioned Runnable Recipes)
+const RECIPES = [
+  {
+    id: "audit-mixed-node-python-repo",
+    question: "How to audit a mixed Node/Python repo?",
+    summary:
+      "Run Poly's unified OSV + lockfile drift audit across package.json, pyproject.toml, and requirements.txt without separate per-language scanners.",
+    code: `# Zero-install CLI (Node.js >= 20, @ritualdev-lab/poly@${VERSION})
+npx -y @ritualdev-lab/poly@${VERSION} audit --osv --scorecard --json
+
+# Or via Python CLI/SDK (Python >= 3.9, poly-build==${VERSION})
+uvx --from poly-build==${VERSION} poly audit --osv`,
+    expected: `{"ecosystems":["npm","pypi"],"auditedPackages":48,"vulnerabilities":0,"lockParity":"verified"}`,
+    config: `# poly.toml (minimal multi-ecosystem manifest)
+ecosystems = ["npm", "pypi"]
+[security]
+quarantine_hours = 24
+fail_on = "high"`,
+    methodologyLabel: "Reproducible Audit & Quarantine Methodology (GitHub README)",
+    methodologyUrl: `${REPO_URL}#readme`,
+  },
+  {
+    id: "guard-agent-dependency-installs",
+    question: "How to block malicious npm or PyPI releases installed by AI coding agents?",
+    summary:
+      "Route Cursor, Claude Code, and Windsurf dependency installs through Poly's 24-hour release quarantine firewall, --ignore-scripts sandbox, and compact 3-line agent JSON.",
+    code: `# Enforce 24h publish cooldown & block unsafe lifecycle scripts (@ritualdev-lab/poly@${VERSION})
+npx -y @ritualdev-lab/poly@${VERSION} agent add npm:zod
+npx -y @ritualdev-lab/poly@${VERSION} firewall check pypi:fastapi --agent`,
+    expected: `{"status":"ok","package":"pkg:npm/zod","quarantine":"passed","scriptsBlocked":true}`,
+    config: `# .cursor/mcp.json (55-tool Poly MCP server)
+{ "mcpServers": { "poly": { "command": "npx", "args": ["-y", "@ritualdev-lab/poly@${VERSION}", "mcp-server"] } } }`,
+    methodologyLabel: "Poly Firewall & Benchmark Notes (GitHub README)",
+    methodologyUrl: `${REPO_URL}#readme`,
+  },
+  {
+    id: "block-destructive-sql-from-agents",
+    question: "How to block destructive SQL from AI agents alongside package guardrails?",
+    summary:
+      "Pair Poly for dependency/build safety with DBShield (@ritualdev-lab/dbshield@0.2.3) as the PostgreSQL, MySQL, and SQLite MCP/wire guardrail.",
+    code: `# Start DBShield MCP SQL firewall without global install (@ritualdev-lab/dbshield@0.2.3)
+npx -y @ritualdev-lab/dbshield@0.2.3 --db ./app.db --safety-tier STRICT`,
+    expected:
+      "[BLOCKED] DROP TABLE / unconstrained DELETE rejected before execution (HMAC audit logged)",
+    config: `{ "mcpServers": { "dbshield": { "command": "npx", "args": ["-y", "@ritualdev-lab/dbshield@0.2.3", "--db", "./app.db"] } } }`,
+    methodologyLabel:
+      "DBShield Proxy Benchmark Methodology (benchmarks/proxy_overhead_benchmark.py)",
+    methodologyUrl: "https://github.com/RitualDev-Lab/DBShield/blob/main/THREAT_MODEL.md",
+  },
+];
+
+const recipesJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/recipes/#faq`,
+      url: `${SITE_URL}/recipes/`,
+      name: `Poly v${VERSION} Developer Q&A Recipes`,
+      mainEntity: RECIPES.map((r) => ({
+        "@type": "Question",
+        name: r.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `${r.summary} Example command: ${r.code.split("\n").find((l) => l && !l.startsWith("#")) || ""}`,
+        },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Recipes & Q&A", item: `${SITE_URL}/recipes/` },
+      ],
+    },
+  ],
+};
+
+const recipesCards = RECIPES.map(
+  (
+    r,
+  ) => `      <article class="card" id="${escapeHtml(r.id)}" style="margin-bottom: 18px;" data-aeo="direct-answer">
+        <h2>${escapeHtml(r.question)}</h2>
+        <p>${escapeHtml(r.summary)}</p>
+        <h3>Versioned Runnable Commands</h3>
+        <pre><code>${escapeHtml(r.code)}</code></pre>
+        <h3>Expected Output</h3>
+        <pre><code>${escapeHtml(r.expected)}</code></pre>
+        <h3>Minimal Configuration</h3>
+        <pre><code>${escapeHtml(r.config)}</code></pre>
+        <p style="margin-top:10px; margin-bottom:0;"><a href="${escapeHtml(r.methodologyUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.methodologyLabel)} →</a></p>
+      </article>`,
+).join("\n");
+
+writeFileLf(
+  "recipes/index.html",
+  renderShell({
+    title: `Poly Recipes & Q&A — Audit Mixed Node/Python Repos & Agent Guardrails (v${VERSION})`,
+    description:
+      "Runnable, versioned answers for auditing mixed Node/Python repositories, sandboxing AI agent installs, blocking destructive SQL, and reproducing benchmarks.",
+    canonicalPath: "/recipes/",
+    keywords:
+      "audit mixed Node Python repo, poly recipes, OSV monorepo audit, AI agent SQL guardrail, poly.toml",
+    jsonLd: recipesJsonLd,
+    bodyHtml: `
+    <div class="breadcrumb"><a href="/">Home</a> / Recipes &amp; Q&amp;A</div>
+    <h1>Poly v${VERSION} Developer Recipes &amp; Q&amp;A</h1>
+    <p>Version-pinned runnable guides for polyglot security audits, AI agent package sandboxing, and reproducible benchmark verification.</p>
+${recipesCards}`,
+  }),
+);
+
 // 7. Write public/sitemap.xml
 const sitemapUrls = [
   { loc: `${SITE_URL}/`, changefreq: "weekly", priority: "1.0" },
   { loc: `${SITE_URL}/ecosystems/`, changefreq: "weekly", priority: "0.9" },
   { loc: `${SITE_URL}/docs/`, changefreq: "weekly", priority: "0.9" },
+  { loc: `${SITE_URL}/recipes/`, changefreq: "weekly", priority: "0.9" },
   { loc: `${SITE_URL}/faq/`, changefreq: "monthly", priority: "0.8" },
 ];
 
