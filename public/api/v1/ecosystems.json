@@ -2,10 +2,10 @@
   "schemaVersion": "1.0.0",
   "package": "@ritualdev-lab/poly",
   "pypiPackage": "poly-build",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "totalEcosystems": 60,
-  "generatedAt": "2026-12-08",
-  "repository": "https://github.com/RITUALDEV-AI/poly",
+  "generatedAt": "2026-12-09",
+  "repository": "https://github.com/RitualDev-Lab/poly",
   "categories": [
     {
       "name": "Language & Application Runtimes",

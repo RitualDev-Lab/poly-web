@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Poly Static Discovery & Ecosystem Metadata API",
-    "version": "0.7.1",
+    "version": "0.7.2",
     "description": "Machine-readable catalog of the 60 package ecosystems supported by @ritualdev-lab/poly and poly-build, plus AI discovery manifests.",
     "contact": {
       "name": "RitualDev",
@@ -11,7 +11,7 @@
     },
     "license": {
       "name": "MIT",
-      "url": "https://github.com/RITUALDEV-AI/poly/blob/main/LICENSE"
+      "url": "https://github.com/RitualDev-Lab/poly/blob/main/LICENSE"
     }
   },
   "servers": [
@@ -25,7 +25,7 @@
       "get": {
         "operationId": "listSupportedEcosystems",
         "summary": "List all 60 supported package ecosystems",
-        "description": "Returns the full list of 60 ecosystems supported by Poly v0.7.1, including PURL patterns, upstream registries, and CLI install examples.",
+        "description": "Returns the full list of 60 ecosystems supported by Poly v0.7.2, including PURL patterns, upstream registries, and CLI install examples.",
         "responses": {
           "200": {
             "description": "JSON array of all 60 package ecosystems",
@@ -36,7 +36,7 @@
                   "properties": {
                     "version": {
                       "type": "string",
-                      "example": "0.7.1"
+                      "example": "0.7.2"
                     },
                     "totalEcosystems": {
                       "type": "integer",
