@@ -1,6 +1,7 @@
 import { Calculator, Clock, DollarSign, ShieldCheck, Sparkles, TrendingUp } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
+import { calculateRoi } from "../lib/roi";
 
 interface RoiCalculatorProps {
   onOpenContact: () => void;
@@ -13,28 +14,19 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenContact }) =
   const [ciRunnerCostPerMin, setCiRunnerCostPerMin] = useState<number>(0.012);
   const [hourlyDevRate] = useState<number>(85);
 
-  // Poly typically slashes build & install duration by 72% - 84% via remote cache
-  const cacheReductionPercent = 0.78;
-  const workingDaysPerMonth = 21;
-
-  const totalBuildsPerMonth = engineers * buildsPerDay * workingDaysPerMonth;
-  const minutesSavedPerBuild = buildDurationMinutes * cacheReductionPercent;
-  const totalMinutesSavedPerMonth = totalBuildsPerMonth * minutesSavedPerBuild;
-  const totalHoursSavedPerMonth = Math.round(totalMinutesSavedPerMonth / 60);
-
-  // Cloud Compute savings
-  const cloudSpendSavedPerMonth = Math.round(totalMinutesSavedPerMonth * ciRunnerCostPerMin);
-
-  // Developer productivity value (wait time reclaimed)
-  const devProductivityValuePerMonth = Math.round(totalHoursSavedPerMonth * hourlyDevRate);
-
-  // Total monthly & annual business impact
-  const totalMonthlyImpact = cloudSpendSavedPerMonth + devProductivityValuePerMonth;
-  const totalAnnualImpact = totalMonthlyImpact * 12;
-
-  // ROI vs Poly Team / Enterprise tier ($29 / dev / month)
-  const polyCostMonthly = engineers * 29;
-  const roiMultiplier = (totalMonthlyImpact / Math.max(polyCostMonthly, 1)).toFixed(1);
+  // ROI math lives in ../lib/roi (unit-tested in tests/roi.test.mjs)
+  const {
+    totalHoursSavedPerMonth,
+    cloudSpendSavedPerMonth,
+    totalAnnualImpact,
+    roiMultiplier,
+  } = calculateRoi({
+    engineers,
+    buildsPerDay,
+    buildDurationMinutes,
+    ciRunnerCostPerMin,
+    hourlyDevRate,
+  });
 
   return (
     <section id="roi" className="py-24 bg-[#0B0F17] relative">
