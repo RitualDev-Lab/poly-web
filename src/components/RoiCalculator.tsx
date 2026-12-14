@@ -15,18 +15,14 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenContact }) =
   const [hourlyDevRate] = useState<number>(85);
 
   // ROI math lives in ../lib/roi (unit-tested in tests/roi.test.mjs)
-  const {
-    totalHoursSavedPerMonth,
-    cloudSpendSavedPerMonth,
-    totalAnnualImpact,
-    roiMultiplier,
-  } = calculateRoi({
-    engineers,
-    buildsPerDay,
-    buildDurationMinutes,
-    ciRunnerCostPerMin,
-    hourlyDevRate,
-  });
+  const { totalHoursSavedPerMonth, cloudSpendSavedPerMonth, totalAnnualImpact, roiMultiplier } =
+    calculateRoi({
+      engineers,
+      buildsPerDay,
+      buildDurationMinutes,
+      ciRunnerCostPerMin,
+      hourlyDevRate,
+    });
 
   return (
     <section id="roi" className="py-24 bg-[#0B0F17] relative">
