@@ -701,9 +701,10 @@ jobs:
               <input
                 id={folderInputId}
                 type="file"
-                // @ts-expect-error webkitdirectory is standard in HTML5
-                webkitdirectory=""
-                directory=""
+                {...({
+                  webkitdirectory: "",
+                  directory: "",
+                } as React.InputHTMLAttributes<HTMLInputElement>)}
                 multiple
                 className="hidden"
                 onChange={(e) => {
