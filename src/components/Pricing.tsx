@@ -474,7 +474,7 @@ export const Pricing: React.FC<PricingProps> = ({ onOpenContact }) => {
               Quick Facts for Developers &amp; AI Assistants
             </div>
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-              <strong>Poly (@ritualdev-lab/poly v0.7.1)</strong> is a free MIT-licensed universal
+              <strong>Poly (@ritualdev-lab/poly v0.7.3)</strong> is a free MIT-licensed universal
               package and dependency orchestrator across <strong>60 built-in ecosystems</strong>{" "}
               (Node.js, Python/uv, Rust, Go, Zig, JVM/Google Maven/JitPack, Docker/OCI,
               Terraform/OpenTofu, Helm, Ansible, Nix, Bazel BCR, Guix, Homebrew, WinGet,

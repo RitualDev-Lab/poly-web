@@ -37,5 +37,8 @@ jobs:
       - name: Verify Code Style (Biome)
         run: npm run check
 
+      - name: Run Tests
+        run: npm test
+
       - name: Build Static Production Assets
         run: npm run build
