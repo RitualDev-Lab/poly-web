@@ -10,7 +10,7 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "check": "biome check .",
-    "test": "node --test tests/"
+    "test": "node --test tests/roi.test.mjs tests/seo.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

@@ -9,7 +9,7 @@ const publicDir = path.join(rootDir, "public");
 const SITE_URL = "https://poly.ritualdev.in";
 const HUB_URL = "https://ritualdev.in";
 const REPO_URL = "https://github.com/RitualDev-Lab/poly";
-const VERSION = "0.7.2";
+const VERSION = "0.7.3";
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const ECOSYSTEMS = [
@@ -1013,7 +1013,7 @@ const ecosystemsJsonLd = {
     },
     {
       "@type": "ItemList",
-      name: "Poly v0.7.1 Supported Package Ecosystems",
+      name: `Poly v${VERSION} Supported Package Ecosystems`,
       numberOfItems: ECOSYSTEMS.length,
       itemListElement: ECOSYSTEMS.map((eco, index) => ({
         "@type": "ListItem",
@@ -1361,7 +1361,6 @@ ${sitemapUrls
     <priority>${entry.priority}</priority>
     <image:image>
       <image:loc>${SITE_URL}/og-image.png</image:loc>
-      <image:title>Poly v${VERSION} — Universal Package Manager &amp; MCP Server</image:title>
     </image:image>
   </url>`,
   )
